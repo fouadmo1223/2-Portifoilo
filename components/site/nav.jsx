@@ -1,149 +1,137 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { ArrowDownToLine } from 'lucide-react'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { gsap, prefersReducedMotion } from '@/components/motion/gsap'
-import { Magnetic } from '@/components/motion/magnetic'
 import { useSmoothScroll } from '@/components/motion/smooth-scroll'
 import { useLocale } from './locale-provider'
 import { TransitionLink, usePageTransition } from './page-transition'
+import { CV_FILES } from '@/content/sections'
 
-const SECTIONS = ['work', 'about', 'expertise', 'experience', 'contact']
-// The other, non-3D version of the portfolio.
-const CLASSIC_URL = 'https://potifolio-eta-six.vercel.app/'
+const BAR = ['work', 'about', 'experience', 'automation', 'contact']
 
-export function Nav() {
+// A row of cells across the top. A solid block slides to the one you point at, and rests on the one you are in.
+export function Nav({ sections, classic, email }) {
   const { t, locale, setLocale, pending } = useLocale()
-  const pathname = usePathname()
-  const isHome = pathname === '/'
-  const { scrollTo } = useSmoothScroll()
+  const isHome = usePathname() === '/'
+  const { scrollTo, lenis } = useSmoothScroll()
   const { navigate } = usePageTransition()
-  const [active, setActive] = useState('')
-  const [hidden, setHidden] = useState(false)
+  const [active, setActive] = useState('top')
   const [open, setOpen] = useState(false)
-  const overlay = useRef(null)
+  const [shown, setShown] = useState('top')
+  const [over, setOver] = useState(null)
+  const bar = useRef(null)
+  const [solid, setSolid] = useState(false)
+  const sheet = useRef(null)
+  const head = useRef(null)
+  const toggle = useRef(null)
+  const marker = useRef(null)
 
-  // Hide on scroll down, reveal on scroll up.
+  // The line stays put. It only gains a solid ground once the page has moved under it,
+  // with a gap between the two thresholds so it cannot flicker.
   useEffect(() => {
-    let last = window.scrollY
-    const onScroll = () => {
-      const y = window.scrollY
-      if (Math.abs(y - last) < 6) return
-      setHidden(y > last && y > 160)
-      last = y
-    }
+    const onScroll = () => setSolid((on) => scrollY > (on ? 20 : 60))
+    onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  // Highlight the section in view.
   useEffect(() => {
     if (!isHome) return
-    const observer = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) setActive(e.target.id)
-    }, { rootMargin: '-45% 0px -50% 0px' })
-    SECTIONS.forEach((id) => { const el = document.getElementById(id); if (el) observer.observe(el) })
-    return () => observer.disconnect()
-  }, [isHome])
+    const seen = new IntersectionObserver((entries) => { for (const e of entries) if (e.isIntersecting) setActive(e.target.id) }, { rootMargin: '-48% 0px -50% 0px' })
+    sections.forEach((s) => { const el = document.getElementById(s.id); if (el) seen.observe(el) })
+    return () => seen.disconnect()
+  }, [isHome, sections])
 
-  // Mobile menu animation.
+  // The block sits under the cell in use; the line along the bottom fills as the page is read.
+  const lit = over ?? (isHome && BAR.includes(active) ? active : null)
   useEffect(() => {
-    const el = overlay.current
-    if (!el) return
-    const reduce = prefersReducedMotion()
-    if (open) {
-      document.documentElement.style.overflow = 'hidden'
-      gsap.timeline()
-        .set(el, { display: 'flex' })
-        .fromTo(el, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: reduce ? 0 : 0.8, ease: 'expo.inOut' })
-        .from(el.querySelectorAll('.menu-item'), { yPercent: 110, stagger: 0.05, duration: reduce ? 0 : 0.9 }, '-=0.35')
-    } else {
-      document.documentElement.style.removeProperty('overflow')
-      gsap.to(el, { clipPath: 'inset(0 0 100% 0)', duration: reduce ? 0 : 0.6, ease: 'expo.inOut', onComplete: () => gsap.set(el, { display: 'none' }) })
+    const link = lit && head.current.querySelector(`[data-bar="${lit}"]`)
+    const m = marker.current
+    if (!link) { m.style.scale = '1 0'; return }
+    Object.assign(m.style, { scale: '1 1', left: `${link.offsetLeft}px`, width: `${link.offsetWidth}px` })
+  }, [lit, locale])
+  useEffect(() => {
+    const read = () => { bar.current.style.transform = `scaleX(${scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)})` }
+    read()
+    window.addEventListener('scroll', read, { passive: true })
+    return () => window.removeEventListener('scroll', read)
+  }, [])
+  const openMenu = () => { if (!open) setShown(isHome ? active : 'top'); setOpen((v) => !v) }
+
+  // While the menu is open: stop the page, keep focus inside, close on Escape.
+  useEffect(() => {
+    if (!open) return
+    lenis?.stop()
+    document.documentElement.style.overflow = 'hidden'
+    const button = toggle.current
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false)
+      if (e.key !== 'Tab') return
+      const stops = [button, ...sheet.current.querySelectorAll('a:not([tabindex="-1"]), button')].filter((x) => x.offsetParent !== null)
+      const i = stops.indexOf(document.activeElement)
+      e.preventDefault()
+      stops[(i + (e.shiftKey ? -1 : 1) + stops.length) % stops.length].focus()
     }
-  }, [open])
+    window.addEventListener('keydown', onKey)
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.documentElement.style.removeProperty('overflow')
+      lenis?.start()
+      button?.focus({ preventScroll: true })
+    }
+  }, [open, lenis])
 
   const go = (id) => (e) => {
     e.preventDefault()
     setOpen(false)
-    if (isHome) scrollTo(`#${id}`)
+    if (isHome) requestAnimationFrame(() => scrollTo(id === 'top' ? 0 : `#${id}`))
     else navigate(`/#${id}`)
   }
-
-  const labels = { work: t.nav.work, about: t.nav.about, expertise: t.nav.expertise, experience: t.nav.experience, contact: t.nav.contact }
+  const label = (id) => sections.find((s) => s.id === id)?.label
+  const language = (cls) => <button type="button" onClick={() => setLocale(locale === 'ar' ? 'en' : 'ar')} disabled={pending} lang={locale === 'ar' ? 'en' : 'ar'} className={cls}>{t.a11y.language}</button>
+  const index = Math.max(0, sections.findIndex((x) => x.id === shown))
 
   return (
     <>
-      <a href="#main" className="t-label fixed start-4 top-4 z-[80] -translate-y-20 bg-bone px-3 py-2 text-ink focus:translate-y-0">{t.a11y.skip}</a>
-      <header className={`fixed inset-x-0 top-0 z-50 transition-transform duration-700 ease-[var(--ease-out)] ${hidden && !open ? '-translate-y-full' : ''}`}>
-        <div className="wrap flex h-20 items-center justify-between gap-6">
-          <TransitionLink href="/" className="group flex items-baseline gap-3" aria-label="Fouad Mohamed — home">
-            <span className="t-mono text-base leading-none text-accent">&lt;FM /&gt;</span>
-            <span className="t-label hidden text-mute transition-colors group-hover:text-bone sm:inline">{locale === 'ar' ? 'فؤاد محمد' : 'Fouad Mohamed'}</span>
-          </TransitionLink>
-
-          <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-8">
-              {SECTIONS.slice(0, 5).map((id, i) => (
-                <li key={id}>
-                  <a href={`/#${id}`} onClick={go(id)} className={`t-label group flex gap-2 transition-colors ${active === id ? 'text-bone' : 'text-mute hover:text-bone'}`}>
-                    <span className={`transition-colors ${active === id ? 'text-accent' : 'text-faint'}`}>0{i + 1}</span>
-                    <span className="link-line">{labels[id]}</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          <div className="flex items-center gap-5">
-            <a
-              href={CLASSIC_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="t-label group hidden items-center gap-1.5 whitespace-nowrap border border-accent/50 px-3 py-2 text-accent transition-colors hover:bg-accent hover:text-ink md:inline-flex"
-            >
-              {t.nav.classic}
-              <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:-scale-x-100"><path d="M3 9 9 3M4 3h5v5" /></svg>
-            </a>
-            <button
-              type="button"
-              onClick={() => setLocale(locale === 'ar' ? 'en' : 'ar')}
-              disabled={pending}
-              className="t-label text-mute transition-colors hover:text-bone disabled:opacity-50"
-              lang={locale === 'ar' ? 'en' : 'ar'}
-            >
-              {t.a11y.language}
-            </button>
-            <Magnetic className="hidden sm:inline-block">
-              <a href="/#contact" onClick={go('contact')} className="t-label inline-flex items-center gap-2 border border-line-strong px-4 py-2.5 transition-colors hover:border-accent hover:text-accent">
-                <span className="size-1.5 rounded-full bg-accent animate-pulse-dot" />
-                {t.hero.talk}
-              </a>
-            </Magnetic>
-            <button type="button" className="t-label lg:hidden" aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen((v) => !v)}>
-              {open ? t.a11y.close : t.a11y.menu}
-            </button>
-          </div>
+      <a href="#main" className="btn fixed start-4 top-4 z-[90] -translate-y-24 focus:translate-y-0">{t.a11y.skip}</a>
+      <header ref={head} data-tone="ink" data-solid={(solid && !open) || undefined} data-open={open || undefined} className="bar">
+        <TransitionLink href="/" onClick={isHome ? go('top') : undefined} className="bar-name">{locale === 'ar' ? 'فؤاد محمد' : 'Fouad Mohamed'}</TransitionLink>
+        <nav aria-label={t.a11y.main} className="bar-nav" onPointerLeave={() => setOver(null)}>
+          <span ref={marker} aria-hidden="true" className="bar-block" />
+          <ul>
+            {BAR.map((id) => <li key={id}><a data-bar={id} data-lit={lit === id || undefined} href={`/#${id}`} onClick={go(id)} onPointerEnter={(e) => e.pointerType === 'mouse' && setOver(id)} onFocus={() => setOver(id)} onBlur={() => setOver(null)} aria-current={isHome && active === id ? 'location' : undefined}><span data-text={label(id)}>{label(id)}</span></a></li>)}
+          </ul>
+        </nav>
+        <div className="bar-end">
+          {language('bar-cell max-md:!hidden')}
+          <button ref={toggle} type="button" aria-expanded={open} aria-controls="menu-sheet" onClick={openMenu} className="bar-menu">
+            <span className="bar-roll"><span>{t.a11y.menu}</span><span aria-hidden="true">{t.a11y.close}</span></span>
+            <span aria-hidden="true" className="bar-sign"><i /><i /><i /><i /></span>
+          </button>
         </div>
+        <span ref={bar} aria-hidden="true" className="bar-read" />
       </header>
 
-      <div ref={overlay} id="mobile-menu" className="fixed inset-0 z-40 hidden flex-col justify-end bg-coal px-[var(--gutter)] pb-10 pt-28 lg:hidden" style={{ clipPath: 'inset(0 0 100% 0)' }}>
-        <ul className="flex flex-col gap-1">
-          {SECTIONS.map((id, i) => (
-            <li key={id} className="mask w-full border-b border-line">
-              <a href={`/#${id}`} onClick={go(id)} className="menu-item flex items-baseline justify-between py-3">
-                <span className="t-display">{labels[id]}</span>
-                <span className="t-label text-accent">0{i + 1}</span>
-              </a>
-            </li>
+      <div id="menu-sheet" ref={sheet} role="dialog" aria-modal="true" aria-label={t.a11y.menu} inert={!open} data-tone="ink" data-open={open || undefined} className="map" data-lenis-prevent>
+        <ol className="map-list">
+          {sections.map((s, i) => (
+            <li key={s.id} style={{ '--i': i }}><a href={`/#${s.id}`} onClick={go(s.id)} onPointerEnter={() => setShown(s.id)} onFocus={() => setShown(s.id)} data-on={shown === s.id || undefined} aria-current={isHome && active === s.id ? 'location' : undefined}><span>{s.label}</span></a></li>
           ))}
-          <li className="mask w-full border-b border-line">
-            <a href={CLASSIC_URL} target="_blank" rel="noopener noreferrer" className="menu-item flex items-baseline justify-between py-3 text-accent">
-              <span className="t-display">{t.nav.classic}</span>
-              <span className="t-label">↗</span>
-            </a>
-          </li>
-        </ul>
+        </ol>
+        {/* The page itself in miniature; it winds to the section you point at. */}
+        <div className="map-page" aria-hidden="true" dir="ltr">
+          {open && <div className="map-tilt"><div className="map-strip" style={{ '--at': index }}>
+            {sections.map((s, i) => <a key={s.id} href={`/#${s.id}`} tabIndex={-1} onClick={go(s.id)} data-on={i === index || undefined}><Image src={`/menu/${s.id}.webp`} alt="" width={960} height={540} loading="eager" unoptimized /></a>)}
+          </div></div>}
+        </div>
+        <div className="map-foot">
+          {language('md:hidden')}
+          <a href={`mailto:${email}`} className="link-quiet" dir="ltr">{email}</a>
+          <a href={CV_FILES.fullstack} target="_blank" rel="noreferrer" className="link-quiet inline-flex items-center gap-2">{t.nav.cv}<ArrowDownToLine className="size-4" aria-hidden="true" /></a>
+          <a href={classic} target="_blank" rel="noreferrer" className="link-quiet">{t.nav.classic}</a>
+        </div>
       </div>
     </>
   )

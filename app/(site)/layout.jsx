@@ -1,27 +1,30 @@
 import { getLocale } from '@/lib/locale'
+import { getContent } from '@/content/site'
+import { getIndex, CLASSIC_URL } from '@/content/sections'
 import { LocaleProvider } from '@/components/site/locale-provider'
 import { SmoothScroll } from '@/components/motion/smooth-scroll'
 import { PageTransition } from '@/components/site/page-transition'
-import { Loader } from '@/components/site/loader'
-import { Cursor } from '@/components/site/cursor'
-import { ScrollProgress } from '@/components/site/scroll-progress'
 import { Nav } from '@/components/site/nav'
+import { Footer } from '@/components/site/footer'
+import { getSiteData } from '@/lib/data'
+import { localizeSite, titleOf } from '@/lib/localize'
+import { Cursor } from '@/components/site/cursor'
 import { Chatbot } from '@/components/site/chatbot'
 
 export default async function SiteLayout({ children }) {
-  const locale = await getLocale()
+  const [data, locale] = await Promise.all([getSiteData(), getLocale()])
+  const { profile } = localizeSite(data, locale)
+  const c = getContent(locale)
+  const sections = getIndex(c, locale)
   return (
     <LocaleProvider locale={locale}>
       <SmoothScroll>
-        <PageTransition>
-          <div className="grain">
-            <Loader />
-            <Cursor />
-            <ScrollProgress />
-            <Nav />
-            {children}
-            <Chatbot />
-          </div>
+        <PageTransition names={Object.fromEntries(data.projects.map((p) => [p.slug, titleOf(p, locale)]))} sections={sections} home={locale === 'ar' ? 'فؤاد محمد' : 'Fouad Mohamed'}>
+          <Nav sections={sections} classic={CLASSIC_URL} email={profile.email} />
+          {children}
+          <Footer profile={profile} sections={sections} closing={c.contact.closing} cv={{ full: c.availability.cvFull, front: c.availability.cvFront }} year={new Date().getFullYear()} />
+          <Chatbot />
+          <Cursor />
         </PageTransition>
       </SmoothScroll>
     </LocaleProvider>

@@ -16,6 +16,8 @@ const ProjectSchema = new mongoose.Schema({
   year: { type: Number, min: 2015, max: 2100 },
   liveUrl: { type: String, trim: true, default: '' },
   githubUrl: { type: String, trim: true, default: '' },
+  // Development stores (Shopify) sit behind a password. It is shown to visitors, so never put a private one here.
+  storePassword: { type: String, trim: true, default: '', maxlength: 80 },
   featured: { type: Boolean, default: false, index: true },
   published: { type: Boolean, default: true, index: true },
   order: { type: Number, default: 0 },

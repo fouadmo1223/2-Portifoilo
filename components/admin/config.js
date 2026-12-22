@@ -33,6 +33,7 @@ export const RESOURCES = {
         { name: 'year', type: 'number', label: 'Year', half: true, min: 2015, max: 2100 },
         { name: 'liveUrl', type: 'text', label: 'Live URL', half: true, placeholder: 'https://' },
         { name: 'githubUrl', type: 'text', label: 'GitHub URL', half: true, placeholder: 'https://' },
+        { name: 'storePassword', type: 'text', label: 'Store password', half: true, mono: true, hint: 'For Shopify preview stores. Everyone who visits the site can see it.' },
       ] },
       { title: 'Visibility', fields: [
         { name: 'featured', type: 'bool', label: 'Featured', hint: 'Shown in the main reel on the home page.' },

@@ -1,4 +1,4 @@
-const base = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3100'
+import { SITE_URL as base } from '@/lib/site-url'
 
 export default function robots() {
   return {

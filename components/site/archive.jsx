@@ -1,163 +1,153 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
-import { ArrowUpRight, SlidersHorizontal, X } from 'lucide-react'
-import { Img as Image } from '@/components/site/img'
-import { gsap, useGSAP, prefersReducedMotion } from '@/components/motion/gsap'
-import { useLocale } from './locale-provider'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { gsap, ScrollTrigger, useGSAP, prefersReducedMotion } from '@/components/motion/gsap'
+import { Cut } from '@/components/motion/cut'
+import { Img } from './img'
+import { StorePassword } from './store-password'
 import { TransitionLink } from './page-transition'
 
-const PAGE = 12
+const SHRINK = 0.955 // each card is this much smaller than the one in front of it
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v))
 
-function FilterRow({ filter, active, onSelect, layoutId }) {
+// One stack's projects as a deck of file cards. Every card shows its name on the top edge;
+// the front one shows its screen. Moving on tips the front card forward and out.
+function Deck({ list, c, active, setActive, api }) {
+  const root = useRef(null)
+  const [peek, setPeek] = useState(-1)
+
+  useGSAP(() => {
+    const el = root.current
+    const cards = [...el.children]
+    const still = prefersReducedMotion()
+    const at = { v: 0 }
+    const rise = cards.map(() => ({ v: still ? 1 : 0 }))
+    const lift = cards.map(() => ({ v: 0 }))
+    let goal = 0
+
+    const place = () => {
+      const edge = cards[0].firstElementChild.firstElementChild.offsetHeight
+      const tall = cards[0].offsetHeight
+      const room = el.clientHeight - tall
+      // How many cards fit behind the front one, from the sum of their shrinking edges.
+      const fit = Math.log(Math.max(0.05, 1 - (room * (1 - SHRINK)) / edge)) / Math.log(SHRINK)
+      cards.forEach((card, i) => {
+        const d = i - at.v
+        const back = Math.max(0, d)
+        const out = clamp(-d, 0, 1)
+        const s = SHRINK ** back
+        const y = room - (edge * (1 - s)) / (1 - SHRINK) + (1 - rise[i].v) * (tall + 80) - lift[i].v * edge * 0.75 * Math.min(1, back) + out * tall * 0.34
+        const seen = clamp(fit - back + 0.35, 0, 1) * (1 - out ** 3) * Math.min(1, rise[i].v * 3)
+        card.style.transformOrigin = d < 0 ? '50% 100%' : '50% 0'
+        card.style.transform = `translate3d(0, ${y}px, 0) scale(${s}) rotateX(${-out * 72}deg)`
+        card.style.opacity = seen
+        card.style.visibility = seen > 0.01 ? 'visible' : 'hidden'
+        card.style.pointerEvents = out > 0.4 ? 'none' : ''
+      })
+    }
+    const move = (to, duration = 0.95) => gsap.to(at, { v: to, duration: still ? 0 : duration, ease: 'power3.out', overwrite: true, onUpdate: place, onComplete: place })
+    const go = (i) => {
+      goal = (i + cards.length) % cards.length
+      setActive(goal)
+      move(goal)
+    }
+    api.current = {
+      go, step: (n) => go(goal + n),
+      leave: (done) => (still ? done() : gsap.to(rise, { v: 0, duration: 0.4, ease: 'power2.in', stagger: { amount: 0.12, from: 'end' }, overwrite: true, onUpdate: place, onComplete: done })),
+    }
+    const raise = (i, v) => gsap.to(lift[i], { v, duration: still ? 0 : 0.45, ease: 'power3.out', overwrite: true, onUpdate: place, onComplete: place })
+    api.current.raise = raise
+
+    place()
+    if (!still) gsap.to(rise, { v: 1, duration: 1.1, ease: 'expo.out', stagger: { amount: Math.min(0.5, cards.length * 0.06), from: 'end' }, onUpdate: place, scrollTrigger: { trigger: el, start: 'top 82%', once: true } })
+    const size = new ResizeObserver(place)
+    size.observe(el)
+
+    // Drag: up or sideways with a mouse, sideways with a finger so the page still scrolls.
+    let from = null
+    const down = (e) => { if (e.button === 0) from = { x: e.clientX, y: e.clientY, at: at.v, id: e.pointerId, moved: false } }
+    const drag = (e) => {
+      if (!from || e.pointerId !== from.id) return
+      const dx = e.clientX - from.x
+      const dy = e.pointerType === 'mouse' ? e.clientY - from.y : 0
+      if (!from.moved && Math.hypot(dx, dy) < 8) return
+      if (!from.moved) { from.moved = true; el.setPointerCapture(from.id); el.dataset.drag = '' }
+      const flow = document.documentElement.dir === 'rtl' ? 1 : -1
+      const to = clamp(from.at + (flow * dx) / 150 + dy / 95, -0.3, cards.length - 0.7)
+      goal = clamp(Math.round(to), 0, cards.length - 1)
+      setActive(goal)
+      move(to, 0.25)
+    }
+    const up = () => {
+      if (from?.moved) { move(goal, 0.7); delete el.dataset.drag; el.dataset.dragged = ''; setTimeout(() => delete el.dataset.dragged, 60) }
+      from = null
+    }
+    const on = { pointerdown: down, pointermove: drag, pointerup: up, pointercancel: up }
+    for (const [k, f] of Object.entries(on)) el.addEventListener(k, f)
+    return () => { size.disconnect(); for (const [k, f] of Object.entries(on)) el.removeEventListener(k, f) }
+  }, { scope: root })
+
+  const click = (e, i) => {
+    if ('dragged' in root.current.dataset) { e.preventDefault(); e.stopPropagation(); return }
+    if (i !== active && !e.metaKey && !e.ctrlKey) { e.preventDefault(); e.stopPropagation(); api.current.go(i) }
+  }
   return (
-    <button
-      type="button"
-      onClick={() => onSelect(filter.key)}
-      aria-pressed={active}
-      className="group relative flex w-full items-center justify-between border-b border-line py-3 text-start"
-    >
-      {active && <motion.span layoutId={layoutId} transition={{ type: 'spring', stiffness: 380, damping: 32 }} className="absolute inset-y-0 start-0 w-0.5 bg-accent" />}
-      <span className={`t-label ps-4 transition-colors ${active ? 'text-accent' : 'text-mute group-hover:text-bone'}`}>{filter.label}</span>
-      <span className={`t-label tabular-nums transition-colors ${active ? 'text-accent' : 'text-faint group-hover:text-mute'}`}>{String(filter.count).padStart(2, '0')}</span>
-    </button>
+    <ul ref={root} className="file-deck" data-cursor="drag" aria-label={c.title}>
+      {list.map((p, i) => (
+        <li key={p.id} className="file-card" style={{ zIndex: list.length - i }} data-front={i === active || undefined} onClickCapture={(e) => click(e, i)} onPointerEnter={(e) => { if (e.pointerType === 'mouse') { setPeek(i); api.current.raise(i, 1) } }} onPointerLeave={() => api.current.raise?.(i, 0)}>
+          <TransitionLink href={`/work/${p.slug}`} draggable={false} onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) api.current.go(i) }} aria-current={i === active || undefined}>
+            <span className="file-edge"><b>{p.title}</b><span dir="ltr">{p.technologies.slice(0, 2).join(', ')}</span></span>
+            <span className="file-print">{(Math.abs(i - active) < 3 || i === peek) && <Img src={p.thumbnail} alt="" fill sizes="(max-width: 1023px) 92vw, 46vw" draggable={false} className="object-cover object-top" />}</span>
+          </TransitionLink>
+        </li>
+      ))}
+    </ul>
   )
 }
 
-// Every project, filtered by stack: a vertical filter list on desktop, a drawer on phones.
-// On desktop a preview image follows the cursor. `stacks` is the filter list managed in the
-// admin (Filters), already in display order; a filter with no projects is left out.
-export function Archive({ projects, stacks = [] }) {
-  const { t } = useLocale()
-  const root = useRef(null)
-  const preview = useRef(null)
-  const [showAll, setShowAll] = useState(false)
-  const [hovered, setHovered] = useState(null)
-  const [drawer, setDrawer] = useState(false)
+// Every project, one stack at a time.
+export function Archive({ c, projects, stacks = [] }) {
+  const api = useRef({})
+  const filters = useMemo(() => stacks.map((s) => ({ ...s, list: projects.filter((p) => p.filters.includes(s.key)) })).filter((f) => f.list.length), [projects, stacks])
+  const [picked, setPicked] = useState(0) // the button that is lit
+  const [open, setOpen] = useState(0) // the deck on the table, once the last one has gone down
+  const [active, setActive] = useState(0)
+  useEffect(() => { ScrollTrigger.refresh() }, [open])
+  if (!filters.length) return null
+  const list = filters[open].list
+  const now = list[active] ?? list[0]
 
-  const filters = useMemo(() => [
-    ...stacks.map(({ key, label }) => ({ key, label, count: projects.filter((p) => p.filters.includes(key)).length })).filter((f) => f.count > 0),
-    { key: 'all', label: t.work.all, count: projects.length },
-  ], [projects, stacks, t.work.all])
-  const [filter, setFilter] = useState(() => filters[0].key)
-  const current = filters.find((f) => f.key === filter) ?? filters[0]
-  const filtered = current.key === 'all' ? projects : projects.filter((p) => p.filters.includes(current.key))
-  const visible = showAll ? filtered : filtered.slice(0, PAGE)
-  const select = (key) => { setFilter(key); setShowAll(false); setDrawer(false) }
-
-  useGSAP(() => {
-    if (prefersReducedMotion() || !window.matchMedia('(pointer: fine)').matches) return
-    const x = gsap.quickTo(preview.current, 'x', { duration: 0.6, ease: 'power3' })
-    const y = gsap.quickTo(preview.current, 'y', { duration: 0.6, ease: 'power3' })
-    const move = (e) => { x(e.clientX + 24); y(e.clientY - 120) }
-    window.addEventListener('pointermove', move, { passive: true })
-    return () => window.removeEventListener('pointermove', move)
-  }, { scope: root })
-
-  useGSAP(() => {
-    gsap.to(preview.current, {
-      clipPath: hovered ? 'inset(0% 0% 0% 0%)' : 'inset(50% 50% 50% 50%)',
-      duration: prefersReducedMotion() ? 0 : 0.6,
-      ease: 'expo.out',
-    })
-  }, { dependencies: [hovered] })
-
-  useEffect(() => {
-    if (!drawer) return
-    const esc = (e) => e.key === 'Escape' && setDrawer(false)
-    window.addEventListener('keydown', esc)
-    return () => window.removeEventListener('keydown', esc)
-  }, [drawer])
-
-  if (!projects.length) return null
+  const pick = (i) => {
+    if (i === picked) return
+    setPicked(i)
+    api.current.leave(() => { setActive(0); setOpen(i) })
+  }
 
   return (
-    <section ref={root} aria-labelledby="archive-title" className="relative z-10 border-t border-line bg-ink py-[14vh]">
-      <div className="wrap">
-        <p className="t-label text-mute">{t.work.archive}</p>
-        <h2 id="archive-title" className="t-title mt-4">{t.work.archiveTitle} <sup className="t-mono text-accent">{projects.length}</sup></h2>
-
-        <div className="mt-12 grid gap-x-14 gap-y-8 md:grid-cols-[15rem_1fr]">
-          {/* Desktop: editorial vertical filter list */}
-          <div role="toolbar" aria-label={t.work.filter} aria-orientation="vertical" className="hidden self-start md:sticky md:top-28 md:block">
-            <span className="t-label block pb-2 ps-4 text-faint">{t.work.filter}</span>
-            {filters.map((f) => <FilterRow key={f.key} filter={f} active={f.key === current.key} onSelect={select} layoutId="filter-bar" />)}
-          </div>
-
-          {/* Phones: compact trigger that opens a drawer */}
-          <button type="button" onClick={() => setDrawer(true)} aria-haspopup="dialog" className="t-label flex w-full items-center justify-between border border-line px-4 py-3 md:hidden">
-            <span className="flex items-center gap-2"><SlidersHorizontal size={14} />{current.label}</span>
-            <span className="tabular-nums text-mute">{String(current.count).padStart(2, '0')}</span>
-          </button>
-
-          <div role="table" aria-label={t.work.archiveTitle}>
-            <div role="row" className="t-label hidden grid-cols-[3rem_1.6fr_1.4fr_4rem_2rem] gap-6 border-b border-line pb-3 text-faint lg:grid">
-              <span role="columnheader">{t.work.index}</span>
-              <span role="columnheader">{t.work.project}</span>
-              <span role="columnheader">{t.work.stack}</span>
-              <span role="columnheader">{t.work.year}</span>
-              <span />
-            </div>
-            {visible.length === 0 && <p className="py-10 text-mute">{t.work.empty}</p>}
-            {visible.map((p, i) => (
-              <div role="row" key={p.id}>
-                <TransitionLink
-                  href={`/work/${p.slug}`}
-                  onPointerEnter={() => setHovered(p)}
-                  onPointerLeave={() => setHovered(null)}
-                  className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 border-b border-line py-5 transition-colors hover:bg-coal lg:grid-cols-[3rem_1.6fr_1.4fr_4rem_2rem] lg:gap-6"
-                >
-                  <span role="cell" className="t-mono text-faint group-hover:text-accent">{String(i + 1).padStart(2, '0')}</span>
-                  <span role="cell" className="font-display text-2xl leading-tight transition-transform duration-500 ease-[var(--ease-out)] group-hover:translate-x-2 rtl:group-hover:-translate-x-2 lg:text-3xl">{p.title}</span>
-                  <span role="cell" className="t-mono hidden truncate text-mute lg:block" dir="ltr">{p.technologies.slice(0, 3).join(' / ')}</span>
-                  <span role="cell" className="t-mono hidden text-mute lg:block">{p.year ?? '—'}</span>
-                  <ArrowUpRight className="size-4 text-faint transition-colors group-hover:text-accent rtl:-scale-x-100" />
-                </TransitionLink>
-              </div>
-            ))}
-            {filtered.length > PAGE && (
-              <button type="button" onClick={() => setShowAll((v) => !v)} className="t-label link-line mt-10 text-bone">
-                {showAll ? '—' : `+ ${filtered.length - PAGE}`}
-              </button>
-            )}
+    <section id="archive" data-tone="ice" className="file" aria-labelledby="archive-title">
+      <div className="file-side">
+        <Cut id="archive-title" text={c.title} className="t-big" />
+        <div role="group" aria-label={c.filter} className="file-stacks">
+          {filters.map((f, i) => (
+            <button key={f.key} type="button" aria-pressed={i === picked} onClick={() => pick(i)}><span>{f.label}</span><sup>{f.list.length}</sup></button>
+          ))}
+        </div>
+        <div className="file-now" aria-live="polite">
+          <div key={now.id} className="file-swap">
+            <h3 data-tag="h3" className="t-mid">{now.title.split(' ').map((w, i) => <Fragment key={i}><span className="cut"><span style={{ '--d': `${i * 45}ms` }}>{w}</span></span>{' '}</Fragment>)}</h3>
+            {now.short && <p className="file-short text-soft">{now.short}</p>}
+            {now.storePassword && <StorePassword value={now.storePassword} t={c.store} />}
           </div>
         </div>
+        <div className="file-tools">
+          <button type="button" onClick={() => api.current.step(-1)} aria-label={c.prev}><ArrowLeft className="size-5 rtl:-scale-x-100" aria-hidden="true" /></button>
+          <button type="button" onClick={() => api.current.step(1)} aria-label={c.next}><ArrowRight className="size-5 rtl:-scale-x-100" aria-hidden="true" /></button>
+          <span className="tabular-nums text-soft" dir="ltr">{active + 1} / {list.length}</span>
+          <TransitionLink href={`/work/${now.slug}`} className="link inline-flex items-center gap-1.5">{c.open}<ArrowUpRight className="size-4 rtl:-scale-x-100" aria-hidden="true" /></TransitionLink>
+        </div>
       </div>
-
-      <AnimatePresence>
-        {drawer && (
-          <>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-[70] bg-ink/70 md:hidden" onClick={() => setDrawer(false)} />
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-label={t.work.filter}
-              initial={{ y: '100%' }}
-              animate={{ y: 0 }}
-              exit={{ y: '100%' }}
-              transition={{ type: 'spring', stiffness: 320, damping: 32 }}
-              className="fixed inset-x-0 bottom-0 z-[71] max-h-[80svh] overflow-y-auto border-t border-line bg-coal p-6 pb-8 md:hidden"
-              data-lenis-prevent
-            >
-              <div className="mb-4 flex items-center justify-between">
-                <span className="t-label text-mute">{t.work.filter}</span>
-                <button type="button" onClick={() => setDrawer(false)} aria-label={t.a11y.close} className="text-mute hover:text-bone"><X size={20} /></button>
-              </div>
-              {filters.map((f) => <FilterRow key={f.key} filter={f} active={f.key === current.key} onSelect={select} layoutId="filter-bar-drawer" />)}
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-
-      <div
-        ref={preview}
-        aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-30 hidden aspect-[16/10] w-[300px] overflow-hidden bg-coal md:block"
-        style={{ clipPath: 'inset(50% 50% 50% 50%)' }}
-      >
-        {hovered && <Image src={hovered.thumbnail} alt="" fill sizes="300px" className="object-cover object-top" />}
-      </div>
+      <Deck key={filters[open].key} list={list} c={c} active={active} setActive={setActive} api={api} />
     </section>
   )
 }

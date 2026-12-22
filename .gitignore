@@ -6,3 +6,6 @@
 *.tsbuildinfo
 .vercel
 /public/uploads/
+
+# Content backups made by scripts/apply-cv.mjs
+/backups/

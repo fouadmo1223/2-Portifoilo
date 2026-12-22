@@ -1,11 +1,20 @@
 import Link from 'next/link'
+import { getLocale } from '@/lib/locale'
+import { getDictionary } from '@/lib/i18n'
+import { CodeWord } from '@/components/site/code-word'
 
-export default function NotFound() {
+export const metadata = { title: 'Not found' }
+
+export default async function NotFound() {
+  const { notFound: t } = getDictionary(await getLocale())
   return (
-    <main className="backdrop-fallback flex min-h-[100svh] flex-col items-start justify-end gap-8 p-[var(--gutter)] pb-[12vh]">
-      <p className="t-label text-accent">404</p>
-      <h1 className="t-display max-w-[14ch]">This page drifted out of the light.</h1>
-      <Link href="/" className="t-label border border-line-strong px-5 py-3 transition-colors hover:border-accent hover:text-accent">Return home</Link>
+    <main data-tone="ink" className="flex min-h-[100svh] flex-col justify-between gap-10 py-[var(--gutter)]">
+      <span />
+      <CodeWord text="404" className="wrap h-[38vw] max-h-[60svh]" />
+      <div className="wrap flex flex-wrap items-end justify-between gap-6">
+        <h1 className="t-big max-w-[12em]">{t.title}</h1>
+        <Link href="/" className="btn">{t.back}</Link>
+      </div>
     </main>
   )
 }

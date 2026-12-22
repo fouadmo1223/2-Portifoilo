@@ -1,930 +1,381 @@
-%PDF-1.3
-%âãÏÓ
+%PDF-1.4
+%“Œ‹ž ReportLab Generated PDF document (opensource)
 1 0 obj
 <<
-/PageMode /UseNone
-/Pages 2 0 R
-/Type /Catalog
+/F1 2 0 R /F2 3 0 R /F3 8 0 R
 >>
 endobj
 2 0 obj
 <<
-/Count 2
-/Kids [ 3 0 R 9 0 R ]
-/Type /Pages
+/BaseFont /Helvetica /Encoding /WinAnsiEncoding /Name /F1 /Subtype /Type1 /Type /Font
 >>
 endobj
 3 0 obj
 <<
-/Contents 12 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 2 0 R
-/Resources <<
-/Font 5 0 R
-/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
+/BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding /Name /F2 /Subtype /Type1 /Type /Font
 >>
 endobj
 4 0 obj
 <<
-/Length 7965
+/A <<
+/S /URI /Type /Action /URI (mailto:fm0850020@gmail.com)
+>> /Border [ 0 0 0 ] /Rect [ 252.881 752.3298 345.9322 762.8898 ] /Subtype /Link /Type /Annot
 >>
-stream
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-1 0 0 1 44.26772 781.7087 cm
-q
-.090196 .196078 .301961 rg
-BT 1 0 0 1 0 3 Tm /F2 20 Tf 23 TL 89.50008 0 Td (FOUAD MOHAMED ABDELKADER) Tj T* -89.50008 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 766.7087 cm
-q
-.164706 .435294 .592157 rg
-BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL 203.7786 0 Td (Frontend Developer) Tj T* -203.7786 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 743.7087 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 12.2 Tm /F1 7.8 Tf 10 TL 37.31788 0 Td (Mansoura, Egypt | 01016218389 | fm0850020@gmail.com | linkedin.com/in/fouadmohamed2000 | github.com/fouadmo1223 |) Tj T* 157.961700 0 Td (https://potifolio-eta-six.vercel.app/) Tj T* -195.279600 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 724.7087 cm
-q
-.090196 .196078 .301961 rg
-BT 1 0 0 1 0 2 Tm /F2 10 Tf 12 TL (PROFESSIONAL SUMMARY) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 721.2087 cm
-q
-.5 w
-1 J
-.717647 .788235 .839216 RG
-n 0 0 m 506.7402 0 l S
-Q
-Q
-q
-1 0 0 1 44.26772 660.2087 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 48.9 Tm /F1 9.1 Tf 11.6 TL (Frontend Developer with 2+ years of experience building responsive, accessible web and mobile products with React, React) Tj T* (Native, Next.js, TypeScript, and Redux. Delivers polished, component-driven interfaces for e-commerce, real-time delivery,) Tj T* (and e-learning platforms, with strong experience in REST API integration, authentication, role-based user experiences, and) Tj T* -0.095703 Tw (performance optimization. Brings a detail-oriented UI mindset using Tailwind CSS, ShadCN, GSAP, and Framer Motion to turn) Tj T* 0 Tw (product requirements into fast, conversion-focused experiences.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 641.2087 cm
-q
-.090196 .196078 .301961 rg
-BT 1 0 0 1 0 2 Tm /F2 10 Tf 12 TL (TECHNICAL SKILLS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 637.7087 cm
-q
-.5 w
-1 J
-.717647 .788235 .839216 RG
-n 0 0 m 506.7402 0 l S
-Q
-Q
-q
-1 0 0 1 44.26772 599.9087 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 25.7 Tm /F1 9.1 Tf 11.6 TL (Frontend and Mobile: React, React Native, Next.js, TypeScript, JavaScript, Redux, Redux Toolkit, HTML, CSS, Tailwind CSS,) Tj T* (ShadCN, Material UI, Bootstrap. UI and Motion: GSAP, Framer Motion, Chart.js. Integration: REST APIs, Axios, Socket.io,) Tj T* (WebSockets, NextAuth. Tools: Git, GitHub, Docker, CI/CD, GitHub Actions, Vercel, Postman, Google Cloud Platform, Zid.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 580.9087 cm
-q
-.090196 .196078 .301961 rg
-BT 1 0 0 1 0 2 Tm /F2 10 Tf 12 TL (EXPERIENCE) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 577.4087 cm
-q
-.5 w
-1 J
-.717647 .788235 .839216 RG
-n 0 0 m 506.7402 0 l S
-Q
-Q
-q
-1 0 0 1 44.26772 561.6087 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.3 Tm /F2 9.5 Tf 11.8 TL (Front-End Developer | Ejjadh Digital Solutions) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 549.8087 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.1 Tm /F3 8.5 Tf 10.6 TL (Mansoura, Egypt | Feb 2026 - Present) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 537.1587 cm
-q
-BT 1 0 0 1 10 2.35 Tm -7 0 Td 11.25 TL /F1 8.9 Tf 0 0 0 rg (\177 Develop scalable, production web applications for Saudi clients using Next.js, React, Redux, Tailwind CSS, and GSAP.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 513.1587 cm
-q
-BT 1 0 0 1 10 13.6 Tm -7 0 Td 11.25 TL /F1 8.9 Tf 0 0 0 rg (\177 Deliver responsive delivery and e-commerce interfaces with real-time workflows, live tracking, REST API integration, and) Tj T* 7 0 Td (role-based access control.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 489.1587 cm
-q
-BT 1 0 0 1 10 13.6 Tm -7 0 Td 11.25 TL /F1 8.9 Tf 0 0 0 rg (\177 Improve client-side performance, accessibility, UI quality, and motion across production sites, increasing loading efficiency by) Tj T* 7 0 Td (approximately 30%.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 473.3587 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.3 Tm /F2 9.5 Tf 11.8 TL (Front-End Developer | Neoxero) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 461.5587 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.1 Tm /F3 8.5 Tf 10.6 TL (Mansoura, Egypt | Jun 2025 - Feb 2026) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 448.9087 cm
-q
-BT 1 0 0 1 10 2.35 Tm -7 0 Td 11.25 TL /F1 8.9 Tf 0 0 0 rg (\177 Built responsive, conversion-focused React e-commerce interfaces using Tailwind CSS, Framer Motion, and Zid.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 436.1587 cm
-q
-BT 1 0 0 1 10 2.35 Tm -7 0 Td 11.25 TL /F1 8.9 Tf 0 0 0 rg (\177 Customized and extended React-based Zid themes for production storefronts including Al Nasr, Qadsiah, and Nano Care.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 420.3587 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.3 Tm /F2 9.5 Tf 11.8 TL (Front-End Developer | Da3em) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 408.5587 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.1 Tm /F3 8.5 Tf 10.6 TL (Mansoura, Egypt | Apr 2025 - Jun 2025) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 384.6587 cm
-q
-BT 1 0 0 1 10 13.6 Tm -7 0 Td -0.058103 Tw 11.25 TL /F1 8.9 Tf 0 0 0 rg (\177 Developed Smart Student features including a timed quiz engine, multiple question types, score tracking, instant feedback, and) Tj T* 0 Tw 7 0 Td (teacher dashboards.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 360.6587 cm
-q
-BT 1 0 0 1 10 13.6 Tm -7 0 Td 11.25 TL /F1 8.9 Tf 0 0 0 rg (\177 Integrated the Zoom Meeting SDK for one-click live classes and built management views for course materials, scheduling, and) Tj T* 7 0 Td (quiz analytics.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 341.6587 cm
-q
-.090196 .196078 .301961 rg
-BT 1 0 0 1 0 2 Tm /F2 10 Tf 12 TL (EDUCATION) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 338.1587 cm
-q
-.5 w
-1 J
-.717647 .788235 .839216 RG
-n 0 0 m 506.7402 0 l S
-Q
-Q
-q
-1 0 0 1 44.26772 323.5587 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F1 9.1 Tf 11.6 TL (Bachelor's in Computer Engineering - Mansoura University | 2018-2023 | GPA: Very Good) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 309.4587 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.5 Tm /F1 9.1 Tf 11.6 TL (Frontend Development Track \(React\) - ITI, Information Technology Institute | 2022) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 290.4587 cm
-q
-.090196 .196078 .301961 rg
-BT 1 0 0 1 0 2 Tm /F2 10 Tf 12 TL (SELECTED PROJECTS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 286.9587 cm
-q
-.5 w
-1 J
-.717647 .788235 .839216 RG
-n 0 0 m 506.7402 0 l S
-Q
-Q
-q
-1 0 0 1 44.26772 271.5587 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.1 Tm /F2 9.3 Tf 11.4 TL (Wyngo - Real-Time Delivery Platform) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 259.7587 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.1 Tm /F3 8.5 Tf 10.6 TL (Next.js, React, Google Maps, Socket.io, Redux Saga, Tailwind, GSAP) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 247.1087 cm
-q
-BT 1 0 0 1 10 2.35 Tm -7 0 Td 11.25 TL /F1 8.9 Tf 0 0 0 rg (\177 Built customer, admin, store, and delivery experiences with live map tracking, instant order updates, and role-based access.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 234.3587 cm
-q
-BT 1 0 0 1 10 2.35 Tm -7 0 Td 11.25 TL /F1 8.9 Tf 0 0 0 rg (\177 Live: wyngo.sa) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 218.9587 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.1 Tm /F2 9.3 Tf 11.4 TL (Ejjadh - Digital Agency Website) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 207.1587 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.1 Tm /F3 8.5 Tf 10.6 TL (Next.js, React, GSAP, Framer Motion, Tailwind CSS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 194.5087 cm
-q
-BT 1 0 0 1 10 2.35 Tm -7 0 Td 11.25 TL /F1 8.9 Tf 0 0 0 rg (\177 Improved performance, responsive UI, and motion interactions across a production Saudi digital-agency website.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 181.7587 cm
-q
-BT 1 0 0 1 10 2.35 Tm -7 0 Td 11.25 TL /F1 8.9 Tf 0 0 0 rg (\177 Live: ejjadh.sa) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 166.3587 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.1 Tm /F2 9.3 Tf 11.4 TL (Nourscene - Bilingual Agency Marketing Site) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 154.5587 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.1 Tm /F3 8.5 Tf 10.6 TL (Next.js, React, Next-intl, Tailwind CSS, GSAP) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 141.9087 cm
-q
-BT 1 0 0 1 10 2.35 Tm -7 0 Td 11.25 TL /F1 8.9 Tf 0 0 0 rg (\177 Developed an Arabic/English CMS-driven site with editable content, responsive layouts, and polished motion interactions.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 129.1587 cm
-q
-BT 1 0 0 1 10 2.35 Tm -7 0 Td 11.25 TL /F1 8.9 Tf 0 0 0 rg (\177 Live: nsn.sa) Tj T* 7 0 Td ET
-Q
-Q
- 
-
-endstream
 endobj
 5 0 obj
 <<
-/F1 6 0 R
-/F2 7 0 R
-/F3 8 0 R
+/A <<
+/S /URI /Type /Action /URI (https://linkedin.com/in/fouadmohamed2000)
+>> /Border [ 0 0 0 ] /Rect [ 353.113 752.3298 494.4674 762.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 6 0 obj
 <<
-/BaseFont /Helvetica
-/Encoding /WinAnsiEncoding
-/Name /F1
-/Subtype /Type1
-/Type /Font
+/A <<
+/S /URI /Type /Action /URI (https://github.com/fouadmo1223)
+>> /Border [ 0 0 0 ] /Rect [ 174.7062 740.3298 274.0054 750.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 7 0 obj
 <<
-/BaseFont /Helvetica-Bold
-/Encoding /WinAnsiEncoding
-/Name /F2
-/Subtype /Type1
-/Type /Font
+/A <<
+/S /URI /Type /Action /URI (https://potifolio-eta-six.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 318.3574 740.3298 420.5694 750.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 8 0 obj
 <<
-/BaseFont /Helvetica-Oblique
-/Encoding /WinAnsiEncoding
-/Name /F3
-/Subtype /Type1
-/Type /Font
+/BaseFont /Helvetica-Oblique /Encoding /WinAnsiEncoding /Name /F3 /Subtype /Type1 /Type /Font
 >>
 endobj
 9 0 obj
 <<
-/Contents 13 0 R
-/MediaBox [ 0 0 595.2756 841.8898 ]
-/Parent 2 0 R
-/Resources <<
-/Font 5 0 R
-/ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
->>
-/Rotate 0
-/Trans <<
->>
-/Type /Page
+/A <<
+/S /URI /Type /Action /URI (https://theme2-lgiyfw3r.myshopify.com)
+>> /Border [ 0 0 0 ] /Rect [ 78.18 185.0898 218.21 197.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 10 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ]
-/Length 1710
+/A <<
+/S /URI /Type /Action /URI (https://github.com/fouadmo1223/shopfiy-hearth-theme)
+>> /Border [ 0 0 0 ] /Rect [ 83.74 172.0898 293.84 184.0898 ] /Subtype /Link /Type /Annot
 >>
-stream
-Gau0DgN)%,&:O:Sm%`;I&X)-BbaU8#`Ylg:/Z#$&oE?E^#r)`?!9?eM+5[5m8T`Z3PerAk1aEN]B6VZ^]5Ra6IKK87<rhE)GkG8@5m['.";-JuILXd%aet>q>o?'V9[YbN1^cn?:K%*2rgEPL+(PZhr:8;COKlJ.5cme#cX?Jcgpk4&KFmqH'qp&ll"kZ/]pMSKiV)^<>J-E@`VZ/#e]im6jY&=f#kMCTLu7aoIm>=u$26\oGf2IX:IlD"8X'9J-^/Kh".>+S0M(-ic&$CD<"Sp58L$I<RhB=?h*2pDa_lUcrV8ZdO^K,17`I'dTLn#)XJ3kQb\RV5%!XK!Xr15kM\Y$5e1@GrHGl2(`8ATP`Y_X-8Ii'4;i#Ag.\JLi0I7Kr:D*orNmZX@i.aB4nkh=^B,e/u_)lD!ij=@L=!O)2?9WC,oDf\9bjcHR#=`*@@-S>[Qf=3S@FGk/(5A[=KObkO2PkBhGEA\@Tbuc;J."bt;#(1qh566j!Y"'q1Bih;h(MFsL`mI3Y8<A%!j<':nAjmP<d8-+lWbnD#.M1aU_C8X%:=arASJV",sL&&f`M+A\Do<cihQ<g<l,<r$5m8\=[(oPWgLq3o4Y,!0KkR?i]H-c)6p==#\IjU>hk:r0A`W)IR[drYk"E)G_q-/>016+eX$?i5"0da,0,b0E`@>FAdr@s/7>D\<KZ,Q9eu?li<XhQ/>!X9U7dmVV9jHOJm8Y1X>(o;.J&PUEdUG50O"%4k_?B>QFu#DPFL_UD/K3(Q@`kRLo1,\S-0jp*q!KXo*NP8DGqJArP:lF(#"AQB*QhUZgY4G8WY5#nTAJMNjpJbj77Q;MTlgYV(D)G1H=3lH7-[(?Ci6JBh9#&j=?/p`YQQ+S@2G:Z5ZqLpL9$jRF/!kM@8TK%o%5ZSn9(n(XYPq(VE/ie9/lSl=>LBa&SBT;7"@\lo;-@'dGl)0FgZ4S?T2s\muQ()-MuUBdm+.Uq9s">[mi2.PNGYRiZFq+GEI?HXtUpp<WQ8pU4?.`@ia%2L6_j\ue$K9kSN,]=g8@"[]uaW';8>X&mf1k=Y(mnH!p>/liT9)uO4)]`s%<4ba1(@5NRZ<kP.amuQ=d3Z`IK^98(llMJhIKsDJ9jU-.GJ.gm!Qjqf1^6GrTR$7.6WCBrP:=o$Sa2rGm?<+7Fd:c^)_]2JH`nsC8Ve;pVjqi?gCYQ#q7['0Pkr>cG1$ipNGLQ^2\95208q01J8_UH)61q9;$_8eS>NI%%Kp5WFeu=Toh,9BANg*m#[0]OKP'IFMRiossXQP&(4!;C"lAXj-8X:m]TUfW@WE8_gAhUW)C_tg2G#n6j50c]@r2BaEmtqJm)CVV/-?D8VT;/0a%Qdb1@7l]6c4t!G.,"<)eDt\qAr\&UTt1W2Yue].S_a!iLI]^-3!Sj+YQNS,:H-s2CpV0RC-2YS94?FNlHKAleClY1c(Vusd?h.Tc5qttC$F<'#7,&=Z6f>j7/"OD)0UN:oRW:5AhRs+a%s$)6fIOfob=bR`L,#tRV[F&1gAN&eX^XOO!_^WGr0UjX`fZt0FU`e(sg5.01mJK+5\Kml"<U'QTm;87sLO7J''JC*T?[AL55S8p^Z!9@<Xtjc:$Bb%2FV7#+OhEU'mPS[SFfa.M2%;<I.Tq;B=*fUN&UI5Gnm<@qKpWC6,UdCtnqJ_B&N7C$/>1O^RBb[qP$m0tph\n*13SrWRh27WS~>
-endstream
 endobj
 11 0 obj
 <<
-/Author (\050anonymous\051)
-/CreationDate (D\07220261027173444\05303\04700\047)
-/Creator (\050unspecified\051)
-/Keywords ()
-/ModDate (D\07220261027173444\05303\04700\047)
-/Producer (ReportLab PDF Library \055 \050opensource\051)
-/Subject (\050unspecified\051)
-/Title (Frontend Developer)
-/Trapped /False
+/A <<
+/S /URI /Type /Action /URI (https://test-a3bxhrau.myshopify.com)
+>> /Border [ 0 0 0 ] /Rect [ 78.18 128.0898 208.78 140.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 12 0 obj
 <<
-/Length 8380
+/A <<
+/S /URI /Type /Action /URI (https://github.com/fouadmo1223/shopfiy-volt-theme)
+>> /Border [ 0 0 0 ] /Rect [ 83.74 115.0898 281.05 127.0898 ] /Subtype /Link /Type /Annot
 >>
-stream
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-1 0 0 1 44.26772 781.7087 cm
-q
-.090196 .196078 .301961 rg
-BT 1 0 0 1 0 3 Tm /F2 20 Tf 23 TL 89.50008 0 Td (FOUAD MOHAMED ABDELKADER) Tj T* -89.50008 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 766.7087 cm
-q
-.164706 .435294 .592157 rg
-BT 1 0 0 1 0 2.5 Tm /F2 10.5 Tf 13 TL 203.7786 0 Td (Frontend Developer) Tj T* -203.7786 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 743.7087 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 12.2 Tm /F1 7.8 Tf 10 TL 37.31788 0 Td (Mansoura, Egypt | 01016218389 | fm0850020@gmail.com | linkedin.com/in/fouadmohamed2000 | github.com/fouadmo1223 |) Tj T* 157.961700 0 Td (https://potifolio-eta-six.vercel.app/) Tj T* -195.279600 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 723.988309 cm
-q
-.090196 .196078 .301961 rg
-BT 1 0 0 1 0 2.140000 Tm /F2 10 Tf 12.840000 TL (PROFESSIONAL SUMMARY) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 720.243309 cm
-q
-.5 w
-1 J
-.717647 .788235 .839216 RG
-n 0 0 m 506.7402 0 l S
-Q
-Q
-q
-1 0 0 1 44.26772 654.973309 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 52.323000 Tm /F1 9.1 Tf 12.412000 TL (Frontend Developer with 2+ years of experience building responsive, accessible web and mobile products with React, React) Tj T* (Native, Next.js, TypeScript, and Redux. Delivers polished, component-driven interfaces for e-commerce, real-time delivery,) Tj T* (and e-learning platforms, with strong experience in REST API integration, authentication, role-based user experiences, and) Tj T* -0.095703 Tw (performance optimization. Brings a detail-oriented UI mindset using Tailwind CSS, ShadCN, GSAP, and Framer Motion to turn) Tj T* 0 Tw (product requirements into fast, conversion-focused experiences.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 634.643309 cm
-q
-.090196 .196078 .301961 rg
-BT 1 0 0 1 0 2.140000 Tm /F2 10 Tf 12.840000 TL (TECHNICAL SKILLS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 630.898309 cm
-q
-.5 w
-1 J
-.717647 .788235 .839216 RG
-n 0 0 m 506.7402 0 l S
-Q
-Q
-q
-1 0 0 1 44.26772 590.452309 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 27.499000 Tm /F1 9.1 Tf 12.412000 TL (Frontend and Mobile: React, React Native, Next.js, TypeScript, JavaScript, Redux, Redux Toolkit, HTML, CSS, Tailwind CSS,) Tj T* (ShadCN, Material UI, Bootstrap. UI and Motion: GSAP, Framer Motion, Chart.js. Integration: REST APIs, Axios, Socket.io,) Tj T* (WebSockets, NextAuth. Tools: Git, GitHub, Docker, CI/CD, GitHub Actions, Vercel, Postman, Google Cloud Platform, Zid.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 570.122309 cm
-q
-.090196 .196078 .301961 rg
-BT 1 0 0 1 0 2.140000 Tm /F2 10 Tf 12.840000 TL (EXPERIENCE) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 566.377309 cm
-q
-.5 w
-1 J
-.717647 .788235 .839216 RG
-n 0 0 m 506.7402 0 l S
-Q
-Q
-q
-1 0 0 1 44.26772 549.471309 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.461000 Tm /F2 9.5 Tf 12.626000 TL (Front-End Developer | Ejjadh Digital Solutions) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 536.845309 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.247000 Tm /F3 8.5 Tf 11.342000 TL (Mansoura, Egypt | Feb 2026 - Present) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 523.309809 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Develop scalable, production web applications for Saudi clients using Next.js, React, Redux, Tailwind CSS, and GSAP.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 497.629809 cm
-q
-BT 1 0 0 1 10 14.552000 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Deliver responsive delivery and e-commerce interfaces with real-time workflows, live tracking, REST API integration, and) Tj T* 7 0 Td (role-based access control.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 471.949809 cm
-q
-BT 1 0 0 1 10 14.552000 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Improve client-side performance, accessibility, UI quality, and motion across production sites, increasing loading efficiency by) Tj T* 7 0 Td (approximately 30%.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 455.043809 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.461000 Tm /F2 9.5 Tf 12.626000 TL (Front-End Developer | Neoxero) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 442.417809 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.247000 Tm /F3 8.5 Tf 11.342000 TL (Mansoura, Egypt | Jun 2025 - Feb 2026) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 428.882309 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Built responsive, conversion-focused React e-commerce interfaces using Tailwind CSS, Framer Motion, and Zid.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 415.239809 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Customized and extended React-based Zid themes for production storefronts including Al Nasr, Qadsiah, and Nano Care.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 398.333809 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.461000 Tm /F2 9.5 Tf 12.626000 TL (Front-End Developer | Da3em) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 385.707809 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.247000 Tm /F3 8.5 Tf 11.342000 TL (Mansoura, Egypt | Apr 2025 - Jun 2025) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 360.134809 cm
-q
-BT 1 0 0 1 10 14.552000 Tm -7 0 Td -0.058103 Tw 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Developed Smart Student features including a timed quiz engine, multiple question types, score tracking, instant feedback, and) Tj T* 0 Tw 7 0 Td (teacher dashboards.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 334.454809 cm
-q
-BT 1 0 0 1 10 14.552000 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Integrated the Zoom Meeting SDK for one-click live classes and built management views for course materials, scheduling, and) Tj T* 7 0 Td (quiz analytics.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 314.124809 cm
-q
-.090196 .196078 .301961 rg
-BT 1 0 0 1 0 2.140000 Tm /F2 10 Tf 12.840000 TL (EDUCATION) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 310.379809 cm
-q
-.5 w
-1 J
-.717647 .788235 .839216 RG
-n 0 0 m 506.7402 0 l S
-Q
-Q
-q
-1 0 0 1 44.26772 294.757809 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.675000 Tm /F1 9.1 Tf 12.412000 TL (Bachelor's in Computer Engineering - Mansoura University | 2018-2023 | GPA: Very Good) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 279.670809 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.675000 Tm /F1 9.1 Tf 12.412000 TL (Frontend Development Track \(React\) - ITI, Information Technology Institute | 2022) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 259.340809 cm
-q
-.090196 .196078 .301961 rg
-BT 1 0 0 1 0 2.140000 Tm /F2 10 Tf 12.840000 TL (SELECTED PROJECTS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 255.595809 cm
-q
-.5 w
-1 J
-.717647 .788235 .839216 RG
-n 0 0 m 506.7402 0 l S
-Q
-Q
-q
-1 0 0 1 44.26772 239.117809 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.247000 Tm /F2 9.3 Tf 12.198000 TL (Wyngo - Real-Time Delivery Platform) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 226.491809 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.247000 Tm /F3 8.5 Tf 11.342000 TL (Next.js, React, Google Maps, Socket.io, Redux Saga, Tailwind, GSAP) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 212.956309 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Built customer, admin, store, and delivery experiences with live map tracking, instant order updates, and role-based access.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 199.313809 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Live: wyngo.sa) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 182.835809 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.247000 Tm /F2 9.3 Tf 12.198000 TL (Ejjadh - Digital Agency Website) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 170.209809 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.247000 Tm /F3 8.5 Tf 11.342000 TL (Next.js, React, GSAP, Framer Motion, Tailwind CSS) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 156.674309 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Improved performance, responsive UI, and motion interactions across a production Saudi digital-agency website.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 143.031809 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Live: ejjadh.sa) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 126.553809 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.247000 Tm /F2 9.3 Tf 12.198000 TL (Nourscene - Bilingual Agency Marketing Site) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 113.927809 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.247000 Tm /F3 8.5 Tf 11.342000 TL (Next.js, React, Next-intl, Tailwind CSS, GSAP) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 100.392309 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Developed an Arabic/English CMS-driven site with editable content, responsive layouts, and polished motion interactions.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 86.749809 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Live: nsn.sa) Tj T* 7 0 Td ET
-Q
-Q
- 
-
-endstream
 endobj
 13 0 obj
 <<
-/Length 5483
+/A <<
+/S /URI /Type /Action /URI (https://tour-b4.webflow.io)
+>> /Border [ 0 0 0 ] /Rect [ 354.96 84.08976 436.1 96.08976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+14 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://buy-it-1.webflow.io)
+>> /Border [ 0 0 0 ] /Rect [ 360.56 53.08976 443.36 65.08976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+15 0 obj
+<<
+/Annots [ 4 0 R 5 0 R 6 0 R 7 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R ] /Contents 45 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 44 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+16 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://wyngo.sa)
+>> /Border [ 0 0 0 ] /Rect [ 78.18 763.8898 120.42 775.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+17 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ejjadh.sa)
+>> /Border [ 0 0 0 ] /Rect [ 78.18 719.8898 118.2 731.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+18 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://nsn.sa)
+>> /Border [ 0 0 0 ] /Rect [ 78.18 675.8898 107.64 687.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+19 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://smartstudent.live)
+>> /Border [ 0 0 0 ] /Rect [ 78.18 631.8898 153.76 643.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+20 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://store.alnassr.sa)
+>> /Border [ 0 0 0 ] /Rect [ 78.18 587.8898 148.76 599.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+21 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://souq-front-five.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 83.74 543.8898 196.56 555.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+22 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://souq-dashboard-beryl.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 264.75 543.8898 410.92 555.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+23 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/fouadmo1223/SOUQ-Front)
+>> /Border [ 0 0 0 ] /Rect [ 55 530.8898 226.74 542.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+24 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/fouadmo1223/SOUQ-Mobile)
+>> /Border [ 0 0 0 ] /Rect [ 299.93 530.8898 477.78 542.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+25 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://iron-front-omega.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 77.07 486.8898 199.89 498.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+26 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://iron-dash.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 268.08 486.8898 358.67 498.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+27 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/fouadmo1223/IronFront)
+>> /Border [ 0 0 0 ] /Rect [ 55 473.8898 211.19 485.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+28 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://marginalia-ten-sandy.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 78.18 429.8898 220.45 441.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+29 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/fouadmo1223/Marginalia)
+>> /Border [ 0 0 0 ] /Rect [ 263.63 429.8898 425.37 441.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+30 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://nibras-front-end.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 78.18 385.8898 197.67 397.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+31 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://nibras-dashboard-phi.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 245.29 385.8898 388.68 397.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+32 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://refract-tau.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 78.18 341.8898 172.66 353.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+33 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://taskforge-front-web-three.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 77.63 297.8898 238.8 309.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+34 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://taskforge-dash-board-web.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 306.99 297.8898 472.61 309.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+35 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://ondine-co.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 78.18 253.8898 171 265.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+36 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.npmjs.com/package/animated-ui-kit)
+>> /Border [ 0 0 0 ] /Rect [ 79.29 186.1898 261 198.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+37 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://animated-ui-three.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 303.06 186.1898 430.33 198.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+38 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.npmjs.com/package/renderwise)
+>> /Border [ 0 0 0 ] /Rect [ 79.29 142.1898 244.33 154.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+39 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://renderwise-demo-react.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 317.52 142.1898 469.23 154.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+40 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://renderwise-demo-next.vercel.app)
+>> /Border [ 0 0 0 ] /Rect [ 55 129.1898 203.38 141.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+41 0 obj
+<<
+/Annots [ 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 
+  26 0 R 27 0 R 28 0 R 29 0 R 30 0 R 31 0 R 32 0 R 33 0 R 34 0 R 35 0 R 
+  36 0 R 37 0 R 38 0 R 39 0 R 40 0 R ] /Contents 46 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 44 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
+>>
+endobj
+42 0 obj
+<<
+/PageMode /UseNone /Pages 44 0 R /Type /Catalog
+>>
+endobj
+43 0 obj
+<<
+/Author (Fouad Mohamed) /CreationDate (D:20261221212220+02'00') /Creator (\(unspecified\)) /Keywords () /ModDate (D:20261221212220+02'00') /Producer (ReportLab PDF Library - \(opensource\)) 
+  /Subject (\(unspecified\)) /Title (Fouad Mohamed - Frontend Developer CV) /Trapped /False
+>>
+endobj
+44 0 obj
+<<
+/Count 2 /Kids [ 15 0 R 41 0 R ] /Type /Pages
+>>
+endobj
+45 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2937
 >>
 stream
-1 0 0 1 0 0 cm  BT /F1 12 Tf 14.4 TL ET
-q
-1 0 0 1 44.26772 792.548309 cm
-q
-.090196 .196078 .301961 rg
-BT 1 0 0 1 0 2.140000 Tm /F2 10 Tf 12.840000 TL (SELECTED PROJECTS CONTINUED) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 788.803309 cm
-q
-.5 w
-1 J
-.717647 .788235 .839216 RG
-n 0 0 m 506.7402 0 l S
-Q
-Q
-q
-1 0 0 1 44.26772 772.325309 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.247000 Tm /F2 9.3 Tf 12.198000 TL (Smart Student - E-Learning Platform) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 759.699309 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.247000 Tm /F3 8.5 Tf 11.342000 TL (React, Next.js, NextAuth, Material UI, Tailwind) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 746.163809 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Created interactive student and teacher workflows, dashboards, timed exams, and score tracking. Live: smartstudent.live) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 729.685809 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.247000 Tm /F2 9.3 Tf 12.198000 TL (Al Nasr Store - E-commerce Storefront) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 717.059809 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.247000 Tm /F3 8.5 Tf 11.342000 TL (React, Tailwind, ShadCN, Zid) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 703.524309 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Built a production e-commerce storefront integrated with the Zid platform.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 689.881809 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Delivered a responsive, conversion-focused interface aligned with the brand identity. Live: store.alnassr.sa) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 673.403809 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.247000 Tm /F2 9.3 Tf 12.198000 TL (Souq - Multi-Vendor Marketplace) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 660.777809 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.247000 Tm /F3 8.5 Tf 11.342000 TL (Next.js, React Native, Redux Toolkit, Nest.js, MongoDB, Tailwind) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 635.204809 cm
-q
-BT 1 0 0 1 10 14.552000 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Built the customer web storefront, admin and vendor dashboards, and a React Native mobile application for a multi-vendor) Tj T* 7 0 Td (marketplace.) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 621.562309 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Implemented catalog, wishlist, order tracking, vendor onboarding, and JWT/OAuth authentication with a Nest.js REST API.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 607.919809 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Live: souq-front-five.vercel.app | API: nest-ecom-henna.vercel.app/api) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 591.441809 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.247000 Tm /F2 9.3 Tf 12.198000 TL (Iron - Gym Management Platform) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 578.815809 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.247000 Tm /F3 8.5 Tf 11.342000 TL (React, Redux Toolkit, Node.js, Express, MongoDB, Tailwind) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 565.280309 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Built a member website and responsive admin dashboard for membership plans, class scheduling, and trainer management.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 551.637809 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Implemented subscriptions, bookings, attendance tracking, authentication, and role-based access workflows.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 537.995309 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Live: iron-front-omega.vercel.app | Dashboard: iron-dash.vercel.app) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 521.517309 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.247000 Tm /F2 9.3 Tf 12.198000 TL (Marginalia - Social Blogging Platform) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 508.891309 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.247000 Tm /F3 8.5 Tf 11.342000 TL (Astro, React, TypeScript, MongoDB, Mongoose, GSAP) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 495.355809 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Built the React-based social blogging experience with publishing, comments, follows, and real-time notifications.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 481.713309 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Developed responsive content and user management screens for the moderation dashboard.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 468.070809 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Live: marginalia-ten-sandy.vercel.app) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 451.592809 cm
-q
-0 0 0 rg
-BT 1 0 0 1 0 2.247000 Tm /F2 9.3 Tf 12.198000 TL (Bazaario - Multi-Vendor Marketplace) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 438.966809 cm
-q
-.258824 .329412 .4 rg
-BT 1 0 0 1 0 2.247000 Tm /F3 8.5 Tf 11.342000 TL (Next.js, React, TypeScript, MongoDB, Mongoose) Tj T* ET
-Q
-Q
-q
-1 0 0 1 44.26772 425.431309 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Built a responsive multi-vendor marketplace with complete Arabic and English RTL support.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 411.788809 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Implemented admin and vendor dashboards for product, order, and store management.) Tj T* 7 0 Td ET
-Q
-Q
-q
-1 0 0 1 44.26772 398.146309 cm
-q
-BT 1 0 0 1 10 2.514500 Tm -7 0 Td 12.037500 TL /F1 8.9 Tf 0 0 0 rg (\177 Live: bazaario-eight.vercel.app) Tj T* 7 0 Td ET
-Q
-Q
- 
-
-endstream
+GauHM?$G#6&q/*0R$Y-[HB3(D!Oh7A-%n*h+\;e']sk$q_B(t%C_96nd+'4fQ=TS!66269gP:O%[_2@YSs_1hJccLmk5RCE3$#fV\I5PFK+YV9]+0HGF9Y807rETb4b,3pm3l^=&>r%m8%''7?J#84D$E`PJaGPDaJje/+.WnW?+lm@K+q)+4n'H)\7_+f69>Um#TO[,E.!-5V0*!Ul\efIEsAbqZVL6nl`>1)%L,.*n1U_']"KmZqL%p\$X2J*6?<6g%IC[h2nUKi6.9hC_%UM]&mEDhTqT$A]%meM'fNlaKinIi3((]`-s!8fhmjD$_qBS5pt`BVhqk<dOV<#Z&fO6k,U0N=NQCh<5Ht+5CXeh]f6+;B&7[]fO\G=N&.:PZ`DjZ,ptKl*F^,27(Eu(Y_CmTFO%6/_2&sYXr]O!_ATl;Hikk8HhZjRM)9qS'Tp^ApKOuSVSs(G]'9Zha3KCEQa!3&qUZ"_h7)S[A4*6)3L8+h4R&W_A1a#GEY35Ta]8A#R0=]t-NB!^2rU[jmE^e6d2,p@ul%;,d&L4X(FLp&B,8STo@f)<-]V<J0]<TeiX$>o"f$QRn\\12qo_Y!,=04+I^[uiSg]&jfmY'^\Cj5jW&EZJ8Hp"^Xd"Pn)%pcCa^Zi90gjV6*bd/`T*8gJ,7K<oPkW`?4#lTa:*HU0GNFp#D"kPR=f/F\@ef`29RXk,k/<C,DHj'3u76rYd&V`;W$-gI4:el9_kmT-dEK!fD+[_XW&4i*Pb(l3)9Ee5_=@oj]1,R%\87H.]q#OPbR74:J6.nJu"bXc.qluemAXTB41!(MRBJIVef1Up@WH\dK$(oYn!n7?OPSSYA#tW#=N\i2!*acVQ5<'W;4pOZE^=SGlOJ!e^e[VKS0EEr"$;TRe-k9T:9.Ghi%!&=]%gZ`fRO->KpFZ0eDqu*McNQm;5gS5$=,C<@=50&[m\W2)XNs21I;sD_f&HULg$SJ`@F^ijrJtX@F#Fe_K\R#1A+GOYjH[Seb'-4B3l4%TW:u%a>/eNY/Z+h5Jj7i97ku=4cUM+mi1/V#A\l?Yf<n:e=0d+AnG\(dm4/Qj7%p9,_3[e&:,uBR#r8WAY7pmf%"<=53jk?QWG[D:%ddU&Bb6SqnGTjimrOq^-1Ur).1-GTnQ,a-2!_=J=Op';rMS;*,'d-1f'6la1Fati:Pd@(Wrs9MY66gMWH@ZFPh/i&;u2^E`qg:DZCp*c[\1kKlF=Z3WX,Xp(.>>oG*sd!Mr0&qmIUY1]"-<GI\9qLd-'p>.[tIBdGd)fW4eJ")sg=YNQ,b/a#T>Fd]*];"'$05d"4%_79IpN4DCE>rsZ#3'9a2Z21s\9)_P,_1(-9b5%Y(;`q'=N(f;M1dXC(m?h40?cLp>&g%k)2kOu3&ea?B<nm+?T'E,5qqATgW,Z-Wmq(Lt0pd(&LSC+U-1%[KL9i:u6N;EDgia;3)&te1q4N@i&"ucT0Au[=eFhQ,"Zma1>*c,&F>$,YY^:Rg`j9@@dN"";R6]Ynj5,M7J@o@7cE<1KN-PU$e#J;UcphDpmL.@Ck=Bi[k_`TI^kZ1_Eh!9N<+I7u3:i*Wm8;]V`9GbV>9V@e?0d8=f-49qh<`:hDQud8F]=tX;571#Epl8rrCXlRrq9a=H.Vt+&$u83S[50Qb%q;+Z_-(mpr5K\N:igHnXh.F4#4jSqQg%K=)4$\l8X^bq;<Z"cZ?X9@;F]3RddHKd-cP6X)b4ARV;,$EBaADg$RA1_N"bSuQP:GL@Mp@0NG,E,n,e?&_Ce%!PUL&Mn=@=oj5PfK/F=tK%k.5-/,<\Hkt5hYD,o(c2#QKE7"1S'VB0S"@\1h@8BS9mLr[&l?/b*ml[>*GhsqXHMYJ,b.^S2kdBiKCkLm8f*ejU3_S5#^cJOd]=]=3Y:<g/GNP179,Kn>,X2X"S87B>IP"81lKq,>;`h?*0g0=Ju;@8p]$L`rKR(cjLXf5FFDQ1Fo]_M.e:(U*lT+[ijYOVfP"X>9B(Ut?/!kOL@E1bUOJD$<%BRu,M1L)k;RRorlo9]qXHroB!+c.T4"0El$KZM8s'9U@N%6DgNE$)5UIu-X-n;[#RHAKQMpWl#@eaX&`0r+8E0dU9uUdSof$r)GQ,U6emFc9oHkClscEX*klD2L*?@$3;Z)nh%6*m"[l-lQ19p6r29C!IRf'oDC<BAZ[(>9Hd&UE$uih[lL*E;]_'mJ=MVPnpK?oZQmIH6p,[d/"dEN7F^IXf[XhH+Te*DJjRnT=Ylo>hiH.-%a@J):uE%D-\`dB"mQnjuCjHEBC?C_cDg^ht[Z07.>Rd!CapD[E)gK+Rk@B<ctu4,-lWrmVU\D6QFX)m'I"_7j)-o[@KNjkrmAM=SO2J^-Eml7*jt"A5p#ckj'Am"$JMJ.cKr_^k1R-@,(07g65SAb&)kPHsZ(+>W3)/@.!Ci2aE[AHS%O<1d:/7@n,P_7P"IM?38AD''2DcAis/s;_g8E3Kpi*HcfH0`W/LRN6=#nV>K"]n4&Wk'\.WSNU"+h=uq9^c"1A?-]'^F]6&dS*/kiV?B's/@Pmh5SM"H8aOQUdlZHX4M5?T"$c,MnP]JI?pE11@oiXS7CN)Z8&1lQufn\\W0,[MAeIc*:-DhDj-5QJdDnNO>^2g*DVN3(R`/MfjeQ\lElHZ^^[>4#%.\_/Z@dP^jf2'U._dY^7XoGCDHf>"2$rErBnV7Vg61VK#5sco.`qSHU*i.9r;Zno%eD;Lu$oIH-G^0V&Efm9hPqU2q-.JTW5NH8S"(N=X^XDi6V8][Z&Tm+6#4]lGh':p^Ydan8&U7cFJ4Va7VLlhA'(]@m'0upc"jHCU.Mha7MWD=H%I<`#TOuZ$";Nb"S!MNN!LLAV?"]+.#e/s.X0P#34rXt"+PGt^>>Kj6N\e"i(_Jb_An/\VZs\\8?QR]FN$kYZ%en8f0ON>.Wk$G&"-3?]PWl\A~>endstream
+endobj
+46 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2641
+>>
+stream
+GauI9h,E=U'#<E'/,JL:pD/TWJ.VD`OgR0VW%5A^Fip$oBu4O=PF\+lSD$4,ekGk%,7kE/X'>f`dlmZqcd;n$*,s0s0Ens+^r85K>Rq#`E,0V+#2c+13;\-dc9GJ'Tb.EN&2XIpe$IqEQNM2nX&NMhJm6c$?$u7ZFn@_Tq'TW2s#":@#7Ks^,h@LC#ZmD?$&TVU,t*a&8--H?i!D$M<?\RKrO?,j?XQqS?G4nm]B2#"-SPr-JK&u6p62TA2+(ApCX1rCTgpk@JNaU:;;%3"\"ij)qBRC&(_E-0.>oZph/D,;r<E;NCAp3iZ(Yp-^8C0^O`d4aL!Ji1N4+H6<Wa<Y6u`.h2B'rfV;`q]$BQ[4X9):>JJB:YJnT-*,g.H,W>^D<!E,)3&gVk%/?Sta;A#dVM[0LI=[WtH@KF:Y["^tX"=+CQ8pd8Z>_Y0Po=_VM37hdds2()i^MITuqbAO6[BQ%cqLS)m^oht5]%7)>D`Vdb2kQXU]A&L5&Zf"p'!BO/'8a_:_%hs/+pkVcADmrGiD<F+mfoiM\uWV*5uJEDj,.lc+pm!%r_AKRmO:-\VO??UN$(K]SV=9Z.j.Z#S4O176apGI2=^bS"d]i-oLU*$+N8n*MZYD^M7^aW56MWV(+dRaiuH1_%F9_:OWdhG8JB8+Hj*1C"Jk8=/]q&`RZIEp`X`ucTVNmTOG4Pl(+3(AU##$=Oe<@u@/Rfn(lYC;_ZV.D9Hd>hRZ-P;E.Le&5lAV;GPr(<Qt5=BnE^(9FS&KU'_GBHku4j[@spik(hN6b.;B;"K8KT$Q)em.H:4I",Vab[?tC]/[H]1H=fA6XY)n<H'JSY.H'IftX?]27GfY_tA-EZA0`l_GkrdeCO:,<*VG`@P\%(^Y0I!n*AYGd!1MI^5h(@<!0.s@0DMT"Rf*U9k'(RkJ&Rt:Y88tGd"D1Z2oZ&4lhc/NP\s&/#ZZum=mKAUAcm015dXa0-YojCK,(caJC3^qkHUSeblG47Fr"p'Rn2<iTO]%F%)g225d^IKnhdA`':DC3c,)`s]*YH_sZ@mo"bUIKu'V40VMB-Z-4AunkAFZW?B/.04g^-LL,c0jbl?P+"K#4<[GSrIjORaPh:`$N.fXUDB#LL'JQGURUDSsEc&)bCI=p>\4s0dk]eqd)JSnS-uCm&AldFG7</"ZbirWBZ6-sUq^jU#'W'XQkNXkGnSY8`8+CV,t6EB^`sSmIA#:83ubSl`Vhh`gtB^1gmID:g?i)!ZPDCU\)k@\oW7]'b]0f+jg,"kU'pHA%Ct;k;RtRAr4%N(7R:XRhS]Pi_hFedP=4D`pdL3]kZW)!sqLgFZ!K&JmJ81Kf8_+]@UFE6,Rbch!Z$PX6/MDP<$deJ_Y=_o(8jW\WX3_:dW@G`"6O+SR\HkX55pT@8b%>](K6oj\ru*YC,<,bY>l4n?r'j^l<hpcV&]9.IcE/^7[h@6YG_;bQiY[kkGG8XeMJI&Pd41BoSQ'iVC>,G#UgWmJ't?)7V_MN2@@FQF\_I;jkV]Wgsn;D-mUB&B(1%;72$Q6\#M*D5SD&UHlAR<*A/m^hXZ&.'--Z@judGB[&j/#6Gj<gtINX4qr<TOVcC&3V7Q49o_TJrXNl;59M"W'>*5AHEK#U5S3Zi*?Q,C@J2c[P?8o+<udS!3rAC/&0''(<XX=F.5<_iZHq4hr@8kMV<YT_5C2Wnh?eKOmJ,[(k,AjZbEEi:XZ_]GrdTD6I$o+;urU4joA+IN3[tr7`ZlPAt$)8Tk>h&C7j1YMo$0o,5Hf@pPs+B#=Lb:\;5:.rX4M.ate$Ib<k3`m-gIA1Y8T[eA\(uX;8&ejCq*9_)]eVStm6BAQ]=DX2Vp$"3VC6Q5U//W+KhQT0<ph#W#C!*X8(b3-H9\b9EM=rW@"chfXX9`lsCt-pRDl_Gk'X+S5LEFneEu,GL2VaHTGC6UC>mC5Tn9AAs5ceQmeq0qfbV\pa/7T6^=PN@h5n+)(R0+ZJ;)2:8cO]lb?3D668-G1C:2:2T%X*UrEAEV^`dY5VR2Z"aHgDso_Gd(b"=Dg1,dp[Z%@hsKdC:\)/qmB-S*_">j)^Wu1+2iWQ!CUdaWeY_O+E.<;Ubd/bJSZ;'7l971h5lZgt?$C/E6\m+KVKt::jj__8e:Q9LQ2(h]-SNbeoa[&G/5%)"]Q5]/>cJK>EOu_(D$Fc:*UOZp,Y@Vk/KY"=X]`0^9T=m\O>%LikF#/:@T6Ur(9MqjR%JDRVO\m3<4$h$qV-`bb[jnBQFX2i:2Q;n:XX=m)$up,N#*EKhA`VC-qip7^?V1*@F)LZN?a"f7i%ec;MjNh&hII?LDD,VllQr1KQPn=XBOeXN7MdB@'i/\;[LqCCn4/&e4h/Ik#5(r7eC9j()a'8H+Dl#HGMKP%iPtl#=Yo)h*)/R%ui:)V(0p4ZBfsV')LPh.[7KkMsV"A)f>#doK*"qK72>'I*;'3PJk)><9NP?h&:BRDg':`eEkmZA>UKrlSe\.*oaj"+m53gJhuBF^SW=*Bdd%2TYk6]&;;`S/3Q+]4;S,AR/V.H8_"7KJEOFnjZ-W^rkS24lRVn_);ptTSbI)_qQZc`.3[u2"=KT+bRCf_qQ:PScOJ$X?bh9]TNct"1X9cnY5sAf`Y0E>TZa.*.T^<%pUgr$iU$TsMOl<~>endstream
 endobj
 xref
-0 14
+0 47
 0000000000 65535 f 
-0000000015 00000 n 
-0000000083 00000 n 
-0000000148 00000 n 
-0000000348 00000 n 
-0000008365 00000 n 
-0000008416 00000 n 
-0000008523 00000 n 
-0000008635 00000 n 
-0000008750 00000 n 
-0000008950 00000 n 
-0000010753 00000 n 
-0000011079 00000 n 
-0000019512 00000 n 
+0000000061 00000 n 
+0000000112 00000 n 
+0000000219 00000 n 
+0000000331 00000 n 
+0000000508 00000 n 
+0000000699 00000 n 
+0000000881 00000 n 
+0000001069 00000 n 
+0000001184 00000 n 
+0000001368 00000 n 
+0000001567 00000 n 
+0000001750 00000 n 
+0000001947 00000 n 
+0000002121 00000 n 
+0000002297 00000 n 
+0000002580 00000 n 
+0000002744 00000 n 
+0000002908 00000 n 
+0000003070 00000 n 
+0000003243 00000 n 
+0000003415 00000 n 
+0000003597 00000 n 
+0000003785 00000 n 
+0000003971 00000 n 
+0000004162 00000 n 
+0000004345 00000 n 
+0000004522 00000 n 
+0000004707 00000 n 
+0000004894 00000 n 
+0000005084 00000 n 
+0000005267 00000 n 
+0000005455 00000 n 
+0000005633 00000 n 
+0000005824 00000 n 
+0000006016 00000 n 
+0000006189 00000 n 
+0000006379 00000 n 
+0000006564 00000 n 
+0000006752 00000 n 
+0000006941 00000 n 
+0000007125 00000 n 
+0000007524 00000 n 
+0000007594 00000 n 
+0000007899 00000 n 
+0000007967 00000 n 
+0000010996 00000 n 
 trailer
 <<
-/Size 14
-/Root 1 0 R
-/Info 11 0 R
-/ID [ (p\344\256J\300\002\300R\323\077J\371hm\050\023) (p\344\256J\300\002\300R\323\077J\371hm\050\023) ]
+/ID 
+[<2134df8e2f2fffba8800003f25f89931><2134df8e2f2fffba8800003f25f89931>]
+% ReportLab generated PDF document -- digest (opensource)
+
+/Info 43 0 R
+/Root 42 0 R
+/Size 47
 >>
 startxref
-25048
+13729
 %%EOF

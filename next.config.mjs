@@ -7,7 +7,7 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   images: {
-    formats: ['image/avif', 'image/webp'],
+    formats: ['image/webp'],
     qualities: [70, 75],
     remotePatterns: [
       { protocol: 'https', hostname: 'res.cloudinary.com' },
