@@ -11,7 +11,7 @@ const body = z.object({ chatInput: z.string().trim().min(1).max(1000), history: 
 
 export const POST = handle(async (req) => {
   if (!rateLimit(`chat:${clientIp(req)}`, { limit: 20, windowMs: 60_000 })) throw new ApiError(429, 'Too many messages, please slow down.')
-  const apiKey = process.env.OPENROUTER_API_KEY
+  const apiKey = process.env.FREEMODEL_API_KEY
   if (!apiKey) throw new ApiError(503, 'Chat is not configured.')
   const { chatInput, history } = body.parse(await readJson(req, 50_000))
 
@@ -21,7 +21,7 @@ export const POST = handle(async (req) => {
   try {
     const result = await askAssistant({
       apiKey,
-      models: parseModels(process.env.OPENROUTER_MODELS),
+      models: parseModels(process.env.FREEMODEL_MODELS),
       input: chatInput,
       history,
       signal: controller.signal,
