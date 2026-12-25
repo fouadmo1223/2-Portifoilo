@@ -9,7 +9,7 @@ import { useLocale } from './locale-provider'
 import { TransitionLink, usePageTransition } from './page-transition'
 import { CV_FILES } from '@/content/sections'
 
-const BAR = ['work', 'about', 'experience', 'automation', 'contact']
+const BAR = ['about', 'experience', 'automation', 'work', 'contact']
 
 // A row of cells across the top. A solid block slides to the one you point at, and rests on the one you are in.
 export function Nav({ sections, classic, email }) {

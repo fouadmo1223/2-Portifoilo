@@ -7,7 +7,8 @@ import { useLocale } from './locale-provider'
 const FIELD = 'input:not([type="range"], [type="checkbox"], [type="submit"]), textarea'
 const HIT = 'a, button, summary, label, [role="tab"], [role="switch"], input[type="range"], input[type="checkbox"]'
 
-// A point that never lags, inside four corners that snap around whatever can be pressed.
+// One drop of ink. It stretches as it moves, melts into the shape of whatever can be pressed,
+// and opens into a word where there is something to grab or open.
 export function Cursor() {
   const { t } = useLocale()
   const words = useRef(t.cursor)
@@ -17,8 +18,8 @@ export function Cursor() {
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
     const el = root.current
-    const [dot, frame, label] = el.children
-    const s = { x: 0, y: 0, l: 0, t: 0, w: 28, h: 28, target: null, mode: '', down: false, on: false }
+    const [dot, drop, label] = el.children
+    const s = { x: 0, y: 0, l: 0, t: 0, w: 14, h: 14, r: 7, vx: 0, vy: 0, target: null, mode: '', down: false, on: false }
     const html = document.documentElement
 
     const read = (node) => {
@@ -37,25 +38,37 @@ export function Cursor() {
         else { name = 'big'; if (!say && s.target.tagName === 'A') say = words.current.open }
       }
       if (say) name = 'say'
+      if (!name && node?.closest?.('[data-still]')) name = 'still' // nothing trails across the portrait
       s.mode = name
       el.dataset.mode = name
       if (say) label.textContent = say
       // Match the text colour under the pointer, which always reads against its ground.
       if (node instanceof Element) el.style.color = getComputedStyle(s.target?.closest('.btn') ? s.target.parentElement : node).color
     }
-    const tick = () => {
-      let [l, t2, w, h] = [s.x - 14, s.y - 14, 28, 28]
-      if (s.mode === 'snap' && s.target?.isConnected) { const r = s.target.getBoundingClientRect(); [l, t2, w, h] = [r.left - 7, r.top - 5, r.width + 14, r.height + 10] }
-      if (s.mode === 'big') [l, t2, w, h] = [s.x - 24, s.y - 24, 48, 48]
-      if (s.mode === 'say') { w = label.offsetWidth + 30; h = 40; l = s.x - w / 2; t2 = s.y - h / 2 }
-      if (s.down) { const k = s.mode === 'snap' ? 4 : 6; l += k; t2 += k; w -= k * 2; h -= k * 2 }
-      const e = still ? 1 : s.mode === 'snap' ? 0.26 : 0.34
-      s.l += (l - s.l) * e; s.t += (t2 - s.t) * e; s.w += (w - s.w) * e; s.h += (h - s.h) * e
+    const tick = (_, ms) => {
+      let [x, y, w, h, r] = [s.x, s.y, 14, 14, 7] // centre, size, corner
+      if (s.mode === 'snap' && s.target?.isConnected) {
+        const b = s.target.getBoundingClientRect()
+        // The highlight leans a little towards the pointer.
+        x = b.left + b.width / 2 + (s.x - b.left - b.width / 2) * 0.06; y = b.top + b.height / 2 + (s.y - b.top - b.height / 2) * 0.1
+        w = b.width + 20; h = Math.max(b.height, 30) + 6; r = 12
+      } else if (s.mode === 'big') { w = h = 44; r = 22 } else if (s.mode === 'say') { w = h = Math.max(84, label.offsetWidth + 34); r = w / 2 }
+      if (s.down) { const k = s.mode === 'snap' ? 0.96 : 0.86; w *= k; h *= k }
+      const step = (rate) => (still ? 1 : 1 - Math.exp(-Math.min(ms, 50) * rate))
+      const go = step(s.mode === '' ? 0.045 : s.mode === 'say' ? 0.016 : 0.02)
+      const grow = step(0.018)
+      const [px, py] = [s.l, s.t]
+      s.l += (x - s.l) * go; s.t += (y - s.t) * go
+      s.w += (w - s.w) * grow; s.h += (h - s.h) * grow; s.r += (r - s.r) * grow
+      s.vx += (s.l - px - s.vx) * 0.35; s.vy += (s.t - py - s.vy) * 0.35
+      const pull = s.mode === '' && !still ? Math.min(Math.hypot(s.vx, s.vy) / 26, 0.75) : 0
+      const turn = pull > 0.02 ? Math.atan2(s.vy, s.vx) : 0
       dot.style.transform = `translate(${s.x}px, ${s.y}px)`
-      frame.style.transform = `translate(${s.l}px, ${s.t}px)`
-      frame.style.width = `${s.w}px`
-      frame.style.height = `${s.h}px`
-      label.style.transform = `translate(${s.l + s.w / 2}px, ${s.t + s.h / 2}px) translate(-50%, -50%)`
+      drop.style.transform = `translate(${s.l - s.w / 2}px, ${s.t - s.h / 2}px) rotate(${turn}rad) scale(${1 + pull}, ${1 - pull * 0.45})`
+      drop.style.width = `${s.w}px`
+      drop.style.height = `${s.h}px`
+      drop.style.borderRadius = `${s.r}px`
+      label.style.transform = `translate(${s.l}px, ${s.t}px) translate(-50%, -50%)`
     }
     const show = (on) => {
       if (s.on === on) return
@@ -69,7 +82,7 @@ export function Cursor() {
       if (e.pointerType !== 'mouse') return show(false)
       s.x = e.clientX
       s.y = e.clientY
-      if (!s.on) { s.l = s.x - 14; s.t = s.y - 14; show(true) }
+      if (!s.on) { s.l = s.x; s.t = s.y; show(true) }
       read(e.target)
     }
     // The page can move under a still pointer.

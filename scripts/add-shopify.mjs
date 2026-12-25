@@ -1,7 +1,8 @@
-// Adds the two Shopify themes from the CV and the "Shopify" and "Webflow" filters. Existing records are left alone.
+// Adds the Shopify themes from the CV and the "Shopify" and "Webflow" filters. Existing records are left alone.
 // Usage: node --env-file=.env.local scripts/add-shopify.mjs          (dry run)
 //        node --env-file=.env.local scripts/add-shopify.mjs --write
 import mongoose from 'mongoose'
+import { ADDED } from '../content/added.js'
 
 const write = process.argv.includes('--write')
 await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 15000 })
@@ -26,6 +27,7 @@ const projects = [
     technologies: ['Shopify', 'Liquid'],
     liveUrl: 'https://test-a3bxhrau.myshopify.com', githubUrl: 'https://github.com/fouadmo1223/shopfiy-volt-theme', storePassword: 'dahglo',
   },
+  ...ADDED.map(({ _id, ...p }) => p),
 ]
 
 const last = async (name) => (await db.collection(name).find().sort({ order: -1 }).limit(1).next())?.order ?? -1

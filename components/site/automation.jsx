@@ -122,7 +122,7 @@ export function Automation({ c }) {
   }, { scope: root })
 
   return (
-    <section id="automation" ref={root} data-tone="ink" className="sec overflow-clip" aria-labelledby="automation-title">
+    <section id="automation" data-shape="dust" ref={root} data-tone="ink" className="sec overflow-clip" aria-labelledby="automation-title">
       <div className="wrap grid gap-x-[4vw] gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
         <Cut id="automation-title" text={c.title} className="t-big max-w-[10em]" />
         <p className="self-end text-soft">{c.text}</p>

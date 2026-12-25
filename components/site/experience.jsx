@@ -225,7 +225,7 @@ export function Experience({ c, items, locale, now }) {
   if (!jobs.length) return null
   const state = (i) => ({ 'data-on': shown === i || undefined, inert: shown !== null && shown !== i })
   return (
-    <section id="experience" ref={root} data-tone="ink" className="dial" style={{ '--steps': steps }} aria-labelledby="experience-title">
+    <section id="experience" data-shape="dust" ref={root} data-tone="ink" className="dial" style={{ '--steps': steps }} aria-labelledby="experience-title">
       <div className="dial-stage">
         <div className="dial-text dial-intro" data-on={shown === null || shown === 0 || undefined} inert={shown !== null && shown !== 0}>
           <Cut id="experience-title" text={c.title} className="t-huge" />

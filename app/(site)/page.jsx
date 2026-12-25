@@ -1,24 +1,21 @@
+import './night.css'
 import { getSiteData } from '@/lib/data'
 import { getLocale } from '@/lib/locale'
 import { localizeSite } from '@/lib/localize'
 import { SITE_URL } from '@/lib/site-url'
 import { getContent } from '@/content/site'
 import { HashScroll } from '@/components/site/hash-scroll'
+import { World } from '@/components/site/world'
 import { Hero } from '@/components/site/hero'
-import { Statement } from '@/components/site/statement'
+import { Dive } from '@/components/site/dive'
 import { About } from '@/components/site/about'
-import { Expertise } from '@/components/site/expertise'
 import { Selected } from '@/components/site/selected'
-import { Spotlight } from '@/components/site/spotlight'
 import { Archive } from '@/components/site/archive'
 import { Experience } from '@/components/site/experience'
-import { Process } from '@/components/site/process'
 import { Capabilities } from '@/components/site/capabilities'
 import { Automation } from '@/components/site/automation'
 import { Tools } from '@/components/site/tools'
-import { Highlights } from '@/components/site/highlights'
 import { OpenSource } from '@/components/site/open-source'
-import { Availability } from '@/components/site/availability'
 import { Contact } from '@/components/site/contact'
 
 export const metadata = { alternates: { canonical: '/' } }
@@ -41,6 +38,16 @@ const personSchema = (profile, job) => ({
   },
 })
 
+// What each service is built with.
+const SKILLS = {
+  web: 'React, Next.js, TypeScript, Astro, Redux Toolkit, Tailwind CSS, GSAP',
+  api: 'Node.js, Express, Nest.js, Laravel, PostgreSQL, MongoDB, Redis, Socket.io',
+  auto: 'n8n, RAG, Supabase, Pinecone, WhatsApp, Telegram, Google Workspace',
+  mobile: 'React Native, TypeScript, Redux Toolkit',
+  shops: 'Shopify, Zid, Webflow',
+  care: 'Core Web Vitals, SEO, Docker, GitHub Actions, Jest',
+}
+
 export default async function HomePage() {
   const [data, locale] = await Promise.all([getSiteData(), getLocale()])
   const site = localizeSite(data, locale)
@@ -51,23 +58,19 @@ export default async function HomePage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema(site.profile, job)).replace(/</g, '\\u003c') }} />
-      <main id="main">
-        <Hero c={c.hero} profile={site.profile} job={job} locale={locale} projects={site.projects.length} />
-        <Statement c={c.statement} />
-        <About c={c.about} profile={site.profile} job={job} />
-        <Expertise c={c.expertise} />
-        <Selected c={c.selected} />
-        <Spotlight c={c.spotlight} />
-        <Archive c={c.archive} projects={site.projects} stacks={site.filters} />
+      <World />
+      <main id="main" className="night" data-tone="ink">
+        <Hero c={c.hero} profile={site.profile} locale={locale} />
+        <Dive c={c.statement} />
+        <About c={c.about} profile={site.profile} job={job} numbers={c.highlights} facts={c.hero.panel} />
         <Experience c={c.experience} items={site.experience} locale={locale} now={now.toISOString()} />
-        <Process c={c.process} />
-        <Capabilities c={c.capabilities} />
+        <Capabilities c={c.capabilities} skills={SKILLS} />
         <Automation c={c.automation} />
         <Tools c={c.tools} projects={site.projects.map(({ slug, title, technologies }) => ({ slug, title, technologies }))} />
-        <Highlights c={c.highlights} />
         <OpenSource c={c.openSource} />
-        <Availability c={c.availability} topics={c.contact.topics} profile={site.profile} locale={locale} />
-        <Contact c={c.contact} place={site.profile.location} />
+        <Selected c={c.selected} />
+        <Archive c={c.archive} projects={site.projects} stacks={site.filters} />
+        <Contact c={c.contact} profile={site.profile} open={c.availability} />
       </main>
       <HashScroll />
     </>

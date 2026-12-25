@@ -23,8 +23,9 @@ export const RESOURCES = {
         { name: 'features', type: 'locList', label: 'Key features', hint: 'One per line.' },
       ] },
       { title: 'Media', fields: [
-        { name: 'thumbnail', type: 'image', label: 'Cover image', required: true },
-        { name: 'gallery', type: 'gallery', label: 'Gallery' },
+        { name: 'thumbnail', type: 'image', label: 'Cover image', required: true, hint: 'A wide screenshot, about 1600 x 1000. The project page takes its colour from it.' },
+        { name: 'gallery', type: 'gallery', label: 'Gallery', hint: 'These turn on the 3D roll of the project page, after the cover. 4 or 5 wide screenshots work best. Left empty, the site uses its own captures if it has any.' },
+        { name: 'phone', type: 'image', label: 'Phone screenshot', hint: 'Optional. A tall screenshot, about 780 x 1688. Adds the part of the page that shrinks from desktop to phone.' },
       ] },
       { title: 'Details', fields: [
         { name: 'filters', type: 'filters', label: 'Stack filters', hint: 'Which filter groups list this project on the site. Add a new one here, or remove one with its x button. Rename and reorder them on the Filters page.' },
@@ -36,7 +37,7 @@ export const RESOURCES = {
         { name: 'storePassword', type: 'text', label: 'Store password', half: true, mono: true, hint: 'For Shopify preview stores. Everyone who visits the site can see it.' },
       ] },
       { title: 'Visibility', fields: [
-        { name: 'featured', type: 'bool', label: 'Featured', hint: 'Shown in the main reel on the home page.' },
+        { name: 'featured', type: 'bool', label: 'Featured', hint: 'Listed first among the projects on the home page.' },
         published,
       ] },
     ],

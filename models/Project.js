@@ -8,6 +8,8 @@ const ProjectSchema = new mongoose.Schema({
   description: localized({ max: 6000 }),
   features: localizedList(),
   thumbnail: { type: String, required: true, trim: true },
+  phone: { type: String, trim: true, default: '' }, // a phone screenshot
+  paint: { type: String, trim: true, default: '' }, // the page colour, read from the cover on every save
   gallery: { type: [{ type: String, trim: true }], default: [] },
   technologies: { type: [{ type: String, trim: true, maxlength: 60 }], default: [] },
   category: { type: String, trim: true, lowercase: true, default: 'web', maxlength: 60 },

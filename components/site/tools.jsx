@@ -74,7 +74,7 @@ export function Tools({ c, projects }) {
 
   const list = last ? used[last] : []
   return (
-    <section id="tools" ref={root} data-tone="coal" className="sec kbd overflow-clip" aria-labelledby="tools-title">
+    <section id="tools" data-shape="dust" ref={root} data-tone="ink" className="sec kbd overflow-clip" aria-labelledby="tools-title">
       <div className="wrap">
         <div className="kbd-read" style={last ? paint(last) : undefined}>
           <h2 id="tools-title" data-tag="h2" className={last ? 'sr-only' : 't-huge'}>{c.title}</h2>

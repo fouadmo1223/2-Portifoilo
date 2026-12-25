@@ -10,6 +10,7 @@ import { getSiteData } from '@/lib/data'
 import { localizeSite, titleOf } from '@/lib/localize'
 import { Cursor } from '@/components/site/cursor'
 import { Chatbot } from '@/components/site/chatbot'
+import { hasCapture } from '@/lib/localize'
 
 export default async function SiteLayout({ children }) {
   const [data, locale] = await Promise.all([getSiteData(), getLocale()])
@@ -19,7 +20,7 @@ export default async function SiteLayout({ children }) {
   return (
     <LocaleProvider locale={locale}>
       <SmoothScroll>
-        <PageTransition names={Object.fromEntries(data.projects.map((p) => [p.slug, titleOf(p, locale)]))} sections={sections} home={locale === 'ar' ? 'فؤاد محمد' : 'Fouad Mohamed'}>
+        <PageTransition names={Object.fromEntries(data.projects.map((p) => [p.slug, titleOf(p, locale)]))} paints={Object.fromEntries(data.projects.filter((p) => p.paint && !hasCapture(p)).map((p) => [p.slug, p.paint]))} sections={sections} home={locale === 'ar' ? 'فؤاد محمد' : 'Fouad Mohamed'}>
           <Nav sections={sections} classic={CLASSIC_URL} email={profile.email} />
           {children}
           <Footer profile={profile} sections={sections} closing={c.contact.closing} cv={{ full: c.availability.cvFull, front: c.availability.cvFront }} year={new Date().getFullYear()} />

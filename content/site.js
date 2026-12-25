@@ -14,8 +14,8 @@ export const content = {
     ),
     work: L('See the work', 'شاهد الأعمال'),
     cv: L('Download CV', 'حمّل السيرة الذاتية'),
-    hint: L('I am drawn in code. Move over me.', 'أنا مرسوم بالكود. مرّر فوقي.'),
-    portraitAlt: L('Portrait of Fouad Mohamed drawn in code characters', 'صورة فؤاد محمد مرسومة برموز برمجية'),
+    hint: L('Scroll to take me apart.', 'حرّك المؤشر لتضيئني، ومرّر لتفكّكني.'),
+    portraitAlt: L('Portrait of Fouad Mohamed at night', 'صورة فؤاد محمد ليلاً'),
     panel: {
       now: L('Working at', 'أعمل في'),
       base: L('Based in', 'المقر'),
@@ -37,6 +37,17 @@ export const content = {
 
   statement: {
     label: L('Hello', 'أهلًا'),
+    short: [
+      L('Anyone can make a screen.', 'أي شخص يستطيع رسم شاشة.'),
+      L('I build what happens after the tap: the request it sends, the rule that checks it, the row it writes, and the answer someone sees half a second later.', 'أنا أبني ما يحدث بعد الضغطة: الطلب الذي تُرسله، والقاعدة التي تتحقق منه، والصف الذي يُكتب، والنتيجة التي يراها شخص بعد نصف ثانية.'),
+    ],
+    dive: [
+      [L('The tap', 'الضغطة'), L('I build what happens after it.', 'أنا أبني ما يحدث بعدها.')],
+      [L('The request', 'الطلب'), L('What the button asks for, and in which language.', 'ما الذي يطلبه الزر، وبأي لغة.')],
+      [L('The rule', 'القاعدة'), L('Only sellers who passed the check get through.', 'لا يمر إلا البائع الذي اجتاز التحقق.')],
+      [L('The row', 'الصف'), L('One line in a database, found among all the others.', 'سطر واحد في قاعدة البيانات، بين كل السطور.')],
+      [L('The answer', 'النتيجة'), L('And someone sees it, half a second later.', 'ويراها شخص ما، بعد نصف ثانية.')],
+    ],
     // One sentence, told one stage at a time while the page falls through a button.
     lines: [
       L('Anyone can make a screen.', 'أي شخص يستطيع رسم شاشة.'),
@@ -66,6 +77,8 @@ export const content = {
         'أفضل المشاريع عندي هي التي أتابع فيها الميزة حتى النهاية: أصمم الجدول وأكتب الـ endpoint وأبني الشاشة، ثم أرى شخصًا يستخدمها.',
       ),
     ],
+    studied: L('Studied at', 'درست في'),
+    globe: L('A globe of light with lines from Mansoura, Egypt to other cities', 'كرة أرضية من الضوء تخرج منها خطوط من المنصورة إلى مدن أخرى'),
     rows: { now: L('Currently at', 'أعمل حاليًا في') },
     dir: L('ltr', 'rtl'),
     desk: L('My desk, seen from above', 'مكتبي من الأعلى'),
@@ -164,6 +177,12 @@ export const content = {
         text: L('A social blogging platform with publishing, comments, follows, real-time notifications and a moderation dashboard, on Astro with React where it earns it.', 'منصة تدوين اجتماعية: نشر وتعليقات ومتابعات وإشعارات لحظية ولوحة إشراف، مبنية بـ Astro مع React حيث يلزم فقط.'),
         stack: ['Astro', 'React', 'TypeScript', 'MongoDB', 'GSAP'], live: 'https://marginalia-ten-sandy.vercel.app', code: 'https://github.com/fouadmo1223/Marginalia',
       },
+      {
+        slug: 'nibras-website', name: 'Nibras', image: 'nibras', phone: 'nibras-m',
+        line: L('Several front doors, one API', 'أبواب كثيرة وواجهة برمجية واحدة'),
+        text: L('A learning platform: a student site with Stripe checkout and certificates, a staff dashboard and a mobile app, all speaking to one Nest.js API.', 'منصة تعليمية: موقع للطلاب بدفع عبر Stripe وشهادات، ولوحة للإدارة، وتطبيق موبايل، وكلها تتحدث مع واجهة برمجية واحدة بـ Nest.js.'),
+        stack: ['Next.js', 'Nest.js', 'PostgreSQL', 'Prisma', 'Stripe'], live: 'https://nibras-front-end.vercel.app', code: 'https://github.com/fouadmo1223/Nibras-BackEnd',
+      },
     ],
   },
 
@@ -260,10 +279,12 @@ export const content = {
   highlights: {
     label: L('Highlights', 'محطات'),
     title: L('Numbers I can explain', 'أرقام أستطيع شرحها'),
+    before: L('Before', 'قبل'),
+    after: L('After', 'بعد'),
     rows: [
       { figure: '30%', name: L('better loading efficiency, approximately', 'تحسّن تقريبي في كفاءة التحميل'), text: L('Across Ejjadh’s production sites, through client-side performance work.', 'عبر مواقع إيجاد الإنتاجية من خلال تحسين أداء الواجهة.'), links: [[L('Ejjadh', 'إيجاد'), '/work/ejjadh-for-digital-solutions']] },
       { figure: '15', name: L('n8n workflows published', 'مسار n8n منشور'), text: L('AI agents, RAG assistants, chat bots and everyday automations.', 'وكلاء ذكاء اصطناعي ومساعدو RAG وروبوتات محادثة وأتمتة يومية.'), links: [[L('Run one here', 'شغّل واحدًا هنا'), '#automation'], ['GitHub', 'https://github.com/fouadmo1223/N8N']] },
-      { figure: '5', name: L('live .sa sites', 'مواقع ‎.sa منشورة'), text: L('Wyngo, Ejjadh, Nourscene, Al-Nujoom and Al Nasr Store.', 'وينجو وإيجاد ونورسين والنجوم ومتجر النصر.'), links: [[L('Wyngo', 'وينجو'), '/work/wyngo'], [L('Ejjadh', 'إيجاد'), '/work/ejjadh-for-digital-solutions'], [L('Nourscene', 'نورسين'), '/work/nourscene'], [L('Al-Nujoom', 'النجوم'), '/work/al-nujoom'], [L('Al Nasr Store', 'متجر النصر'), '/work/al-nasr-store']] },
+      { figure: '5', name: L('live .sa sites', 'مواقع ‎.sa منشورة'), text: L('Wyngo, Ejjadh, Nourscene, Al-Nujoom and Al Nasr Store.', 'وينجو وإيجاد ونورسين والنجوم ومتجر النصر.'), links: [[L('Wyngo', 'وينجو'), '/work/wyngo'], [L('Ejjadh', 'إيجاد'), '/work/ejjadh-for-digital-solutions'], [L('Nourscene', 'نورسين'), '/work/nourscene'], [L('Al-Nujoom', 'النجوم'), '/work/al-nojoom'], [L('Al Nasr Store', 'متجر النصر'), '/work/al-nasr-store']] },
       { figure: '2', name: L('npm packages', 'حزمتان على npm'), text: L('animated-ui-kit and renderwise, both published and documented.', 'الحزمتان animated-ui-kit و renderwise منشورتان وموثقتان.'), links: [['animated-ui-kit', 'https://www.npmjs.com/package/animated-ui-kit'], ['renderwise', 'https://www.npmjs.com/package/renderwise']] },
     ],
   },
@@ -282,7 +303,7 @@ export const content = {
       { name: 'renderwise', install: 'npm i -D renderwise', text: L('Shows why React components re-render, where, and how to fix it.', 'توضّح لماذا يُعاد رسم مكوّنات React وأين وكيف تُصلحها.'), links: [['npm', 'https://www.npmjs.com/package/renderwise'], ['Demo', 'https://renderwise-demo-react.vercel.app']] },
       { name: 'animated-ui-kit', install: 'npm i animated-ui-kit', text: L('Animated React components you can preview live and add one at a time.', 'مكوّنات React متحركة تعاينها مباشرة وتضيف منها ما تحتاج.'), links: [['npm', 'https://www.npmjs.com/package/animated-ui-kit'], ['Docs', 'https://animated-ui-three.vercel.app']] },
       { name: 'N8N', install: 'git clone https://github.com/fouadmo1223/N8N', text: L('Fifteen n8n workflows and a Docker setup to host them yourself.', 'خمسة عشر مسار n8n وإعداد Docker لاستضافتها بنفسك.'), links: [['GitHub', 'https://github.com/fouadmo1223/N8N']] },
-      { name: 'Hearth, Volt', text: L('Two Shopify themes in Liquid: furniture in Arabic and English, and clothing.', 'قالبان لـ Shopify بـ Liquid: أثاث بالعربية والإنجليزية، وملابس.'), links: [['Hearth', 'https://github.com/fouadmo1223/shopfiy-hearth-theme'], ['Volt', 'https://github.com/fouadmo1223/shopfiy-volt-theme']] },
+      { name: 'Hearth, Volt, Forecast', text: L('Three Shopify themes in Liquid: a furniture shop, a clothing shop, and a general store that reads like a weather station.', 'ثلاثة قوالب لـ Shopify بـ Liquid: متجر أثاث، ومتجر ملابس، ومتجر عام مستوحى من الأرصاد الجوية.'), links: [['Hearth', 'https://github.com/fouadmo1223/shopfiy-hearth-theme'], ['Volt', 'https://github.com/fouadmo1223/shopfiy-volt-theme'], ['Forecast', 'https://github.com/fouadmo1223/forecast-shopfiy-them']] },
     ],
   },
 
@@ -316,6 +337,7 @@ export const content = {
     to: L('To', 'إلى'),
     you: L('Your name', 'اسمك'),
     me: L('Fouad Mohamed', 'فؤاد محمد'),
+    fields: { name: L('Your name', 'اسمك'), email: L('Your email', 'بريدك'), subject: L('Subject', 'الموضوع'), message: L('Message', 'الرسالة') },
     topics: [L('A project', 'مشروع'), L('A full-time role', 'وظيفة بدوام كامل'), L('A contract', 'تعاقد'), L('An automation', 'أتمتة')],
     closing: L('Built in Mansoura with Next.js', 'بُني في المنصورة باستخدام Next.js'),
   },

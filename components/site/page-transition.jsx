@@ -15,7 +15,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms))
 
 // Between routes the next page's own colour opens from the point you pressed, with its name set large.
 // On a project the name then lands exactly where that page's title sits, so one screen becomes the other.
-export function PageTransition({ children, names, sections, home }) {
+export function PageTransition({ children, names, paints = {}, sections, home }) {
   const router = useRouter()
   const pathname = usePathname()
   const cover = useRef(null)
@@ -43,7 +43,7 @@ export function PageTransition({ children, names, sections, home }) {
     }
     const slug = path.startsWith('/work/') ? path.slice(6) : null
     const name = (slug ? names[slug] : sections.find((s) => s.id === hash)?.label) || home
-    const paint = slug ? paintOf(slug) : HOME
+    const paint = slug ? paintOf(slug, paints[slug]) : HOME
     const el = cover.current
     const line = el.querySelector('.pass-name')
     line.replaceChildren(...name.split(' ').flatMap((w) => {
@@ -68,7 +68,7 @@ export function PageTransition({ children, names, sections, home }) {
     const late = setTimeout(() => { window.location.href = href }, 15000)
     trip.current = { slug, hash, tl, late, named: wait(1050) }
     covered.then(() => router.push(href))
-  }, [pathname, router, names, sections, home]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [pathname, router, names, paints, sections, home]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (first.current) {

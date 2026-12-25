@@ -248,6 +248,7 @@ function GalleryField({ field, value, onChange, error }) {
       <div className="flex flex-wrap items-center gap-2">
         <UploadButton multiple onUploaded={(url) => { latest.current = [...latest.current, url]; onChange(latest.current) }}>Add images</UploadButton>
       </div>
+      <Hint>{field.hint}</Hint>
       <Problem>{error}</Problem>
     </div>
   )

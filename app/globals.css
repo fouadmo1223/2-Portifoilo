@@ -619,11 +619,12 @@ html[lang="ar"] .build-names button { letter-spacing: 0; line-height: 1.5; }
 /* ── The cursor ── */
 .has-cursor, .has-cursor * { cursor: none !important; }
 .cur { position: fixed; inset: 0; z-index: 120; pointer-events: none; color: #fff; opacity: 0; transition: opacity 0.2s; contain: strict; } .cur[data-on] { opacity: 1; } .cur > * { position: absolute; left: 0; top: 0; }
-.cur > i::before { content: ""; position: absolute; left: -3.5px; top: -3.5px; width: 7px; height: 7px; background: currentColor; outline: 1px solid rgb(127 127 140 / 0.35); transition: width 0.2s, height 0.2s, left 0.2s, top 0.2s, opacity 0.2s; }
-.cur > span { --l: linear-gradient(currentColor, currentColor); --a: 9px; --b: 2px; background: var(--l) 0 0 / var(--a) var(--b), var(--l) 0 0 / var(--b) var(--a), var(--l) 100% 0 / var(--a) var(--b), var(--l) 100% 0 / var(--b) var(--a), var(--l) 0 100% / var(--a) var(--b), var(--l) 0 100% / var(--b) var(--a), var(--l) 100% 100% / var(--a) var(--b), var(--l) 100% 100% / var(--b) var(--a); background-repeat: no-repeat; transition: opacity 0.2s; }
-.cur > b { opacity: 0; font-weight: 560; font-size: 0.95rem; line-height: 1; white-space: nowrap; color: #fff; transition: opacity 0.15s; }
-.cur[data-mode="text"] > span { opacity: 0; } .cur[data-mode="text"] > i::before { left: -1px; top: -13px; width: 2px; height: 26px; }
-.cur[data-mode="say"] > i::before { opacity: 0; } .cur[data-mode="say"] > b { opacity: 1; } .cur[data-mode="say"] > span { background-color: #0b0d13; color: #fff; }
+.cur > i::before { content: ""; position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0; transition: width 0.2s, height 0.2s, left 0.2s, top 0.2s, border-radius 0.2s, opacity 0.2s; }
+.cur > span { background: currentColor; box-shadow: 0 0 0 1px rgb(127 127 140 / 0.3); will-change: transform; transition: opacity 0.2s, background-color 0.25s; }
+.cur > b { opacity: 0; font-weight: 560; font-size: 1rem; line-height: 1; white-space: nowrap; color: #fff; transition: opacity 0.15s; }
+.cur:is([data-mode="snap"], [data-mode="big"]) > span { opacity: 0.17; } .cur:is([data-mode="snap"], [data-mode="big"], [data-mode="still"]) > i::before { opacity: 1; }
+.cur:is([data-mode="text"], [data-mode="still"]) > span { opacity: 0; } .cur[data-mode="text"] > i::before { opacity: 1; left: -1px; top: -13px; width: 2px; height: 26px; border-radius: 0; }
+.cur[data-mode="say"] > b { opacity: 1; } .cur[data-mode="say"] > span { background: #0b0d13; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22), 0 1rem 2.5rem rgb(0 0 0 / 0.35); }
 
 /* ── The end: a business card ── */
 .end { position: relative; overflow: clip; border-top: 1px solid var(--rule); } .end-top { display: grid; grid-template-columns: 1fr min(47vw, 100svh); align-items: center; gap: 3vw; min-height: calc(100svh - 4.5rem); padding-block: 9svh 6svh; }

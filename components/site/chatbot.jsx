@@ -84,7 +84,7 @@ function Hint({ lines }) {
   return <span aria-hidden="true" className="chat-hint">{shown}</span>
 }
 
-const STORE = 'p3d_chat_pos'
+const STORE = 'p3d_chat_spot' // a new name, so spots saved over the captions are forgotten
 const MARGIN = 12
 
 // Lets the launcher be dragged anywhere on screen. The position is an offset from its

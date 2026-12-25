@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation'
 import { getProject } from '@/lib/data'
 import { getLocale } from '@/lib/locale'
-import { coverOf, shortOf, titleOf } from '@/lib/localize'
+import { coverOf, hasCapture, shortOf, titleOf } from '@/lib/localize'
 import { getDictionary, pick, pickList } from '@/lib/i18n'
 import { SITE_URL } from '@/lib/site-url'
 import { PHONES } from '@/content/covers'
@@ -11,6 +11,7 @@ import { Roll } from '@/components/site/roll'
 import { Resize } from '@/components/site/resize'
 import { NextProject } from '@/components/site/next-project'
 
+const colours = (p) => paintOf(p.slug, hasCapture(p) ? '' : p.paint)
 const absolute = (src) => (src.startsWith('/') ? encodeURI(`${SITE_URL}${src}`) : src)
 
 export async function generateMetadata({ params }) {
@@ -36,16 +37,16 @@ export default async function ProjectPage({ params }) {
   const title = titleOf(project, locale)
   const short = shortOf(project, locale)
   const paragraphs = pick(project.description, locale).split(/\n+/).filter((p) => p && p.trim() !== short.trim())
-  const phone = PHONES[slug]
+  const phone = project.phone || (PHONES[slug] && `/work/${PHONES[slug]}.webp`)
   const outside = (url) => (/^https?:\/\//.test(url || '') ? url : '')
 
   return (
     <>
       <main id="main">
-        <Roll title={title} size={sizeFor(title)} short={short} paragraphs={paragraphs} features={pickList(project.features, locale)} stack={project.technologies} year={project.year} live={outside(project.liveUrl)} code={outside(project.githubUrl)} password={project.storePassword || ''} screens={screensOf(project, coverOf(project))} paint={paintOf(slug)} t={t} />
-        {phone && <Resize wide={coverOf(project)} tall={`/work/${phone}.webp`} title={title} t={t} />}
+        <Roll title={title} size={sizeFor(title)} short={short} paragraphs={paragraphs} features={pickList(project.features, locale)} stack={project.technologies} year={project.year} live={outside(project.liveUrl)} code={outside(project.githubUrl)} password={project.storePassword || ''} screens={screensOf(project, coverOf(project))} paint={colours(project)} t={t} />
+        {phone && <Resize wide={coverOf(project)} tall={phone} title={title} t={t} />}
       </main>
-      {next && <NextProject href={`/work/${next.slug}`} title={titleOf(next, locale)} size={sizeFor(titleOf(next, locale))} cover={coverOf(next)} paint={paintOf(next.slug)} label={t.next} />}
+      {next && <NextProject href={`/work/${next.slug}`} title={titleOf(next, locale)} size={sizeFor(titleOf(next, locale))} cover={coverOf(next)} paint={colours(next)} label={t.next} />}
     </>
   )
 }
