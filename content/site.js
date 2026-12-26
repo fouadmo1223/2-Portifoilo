@@ -276,19 +276,6 @@ export const content = {
     text: L('Type a letter on your keyboard, or tap a key, to light up the tools I use.', 'اكتب حرفًا على لوحة المفاتيح أو المس أي زر لتضيء الأدوات التي أستخدمها.'),
   },
 
-  highlights: {
-    label: L('Highlights', 'محطات'),
-    title: L('Numbers I can explain', 'أرقام أستطيع شرحها'),
-    before: L('Before', 'قبل'),
-    after: L('After', 'بعد'),
-    rows: [
-      { figure: '30%', name: L('better loading efficiency, approximately', 'تحسّن تقريبي في كفاءة التحميل'), text: L('Across Ejjadh’s production sites, through client-side performance work.', 'عبر مواقع إيجاد الإنتاجية من خلال تحسين أداء الواجهة.'), links: [[L('Ejjadh', 'إيجاد'), '/work/ejjadh-for-digital-solutions']] },
-      { figure: '15', name: L('n8n workflows published', 'مسار n8n منشور'), text: L('AI agents, RAG assistants, chat bots and everyday automations.', 'وكلاء ذكاء اصطناعي ومساعدو RAG وروبوتات محادثة وأتمتة يومية.'), links: [[L('Run one here', 'شغّل واحدًا هنا'), '#automation'], ['GitHub', 'https://github.com/fouadmo1223/N8N']] },
-      { figure: '5', name: L('live .sa sites', 'مواقع ‎.sa منشورة'), text: L('Wyngo, Ejjadh, Nourscene, Al-Nujoom and Al Nasr Store.', 'وينجو وإيجاد ونورسين والنجوم ومتجر النصر.'), links: [[L('Wyngo', 'وينجو'), '/work/wyngo'], [L('Ejjadh', 'إيجاد'), '/work/ejjadh-for-digital-solutions'], [L('Nourscene', 'نورسين'), '/work/nourscene'], [L('Al-Nujoom', 'النجوم'), '/work/al-nojoom'], [L('Al Nasr Store', 'متجر النصر'), '/work/al-nasr-store']] },
-      { figure: '2', name: L('npm packages', 'حزمتان على npm'), text: L('animated-ui-kit and renderwise, both published and documented.', 'الحزمتان animated-ui-kit و renderwise منشورتان وموثقتان.'), links: [['animated-ui-kit', 'https://www.npmjs.com/package/animated-ui-kit'], ['renderwise', 'https://www.npmjs.com/package/renderwise']] },
-    ],
-  },
-
   openSource: {
     label: L('Open source', 'مفتوح المصدر'),
     title: L('Free to install', 'متاح للتثبيت'),

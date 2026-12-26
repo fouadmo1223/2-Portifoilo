@@ -1,8 +1,7 @@
 import { Cut } from '@/components/motion/cut'
-import { Numbers } from './numbers'
 
-// Who I am, beside the world as seen from Mansoura, then the numbers I can explain.
-export function About({ c, profile, job, numbers, facts }) {
+// Who I am, beside the world as seen from Mansoura.
+export function About({ c, profile, job, facts }) {
   const rows = [
     ...(job ? [[facts.now, job.company]] : []),
     ...profile.education.slice(0, 2).map((e, i) => [i ? '' : c.studied, e.place]),
@@ -20,7 +19,6 @@ export function About({ c, profile, job, numbers, facts }) {
         </div>
         <div className="me-world" data-shape="globe" role="img" aria-label={c.globe} />
       </div>
-      <Numbers c={numbers} />
     </section>
   )
 }

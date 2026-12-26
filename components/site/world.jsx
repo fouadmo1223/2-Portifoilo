@@ -249,10 +249,11 @@ export function World() {
       const draw = () => {
         // The projects fill the whole screen with their own colour, so there is nothing to draw behind them.
         if (covers.some((el) => { const r = el.getBoundingClientRect(); return r.top <= 0 && r.bottom >= innerHeight })) return
+        if (start && root.dataset.splash === 'on') return // the splash covers everything: one frame is ready behind it
         const now = performance.now()
         if (document.hidden || !slots.length) return
         const first = slots[0].key
-        if (!shapes[first]?.ready || !picture || performance.now() < 1500) return
+        if (!shapes[first]?.ready || !picture || (root.dataset.splash !== 'on' && performance.now() < 1500)) return // behind the splash, the heavy first frame is best done at once
         if (!start) { start = now; root.dataset.world = 'on'; dispatchEvent(new Event('world')) }
         const dt = Math.min(0.05, (now - prev) / 1000 || 0.016)
         // If frames are slow for a while, draw fewer pixels, then fewer points.

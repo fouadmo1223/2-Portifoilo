@@ -9,6 +9,7 @@ import { Footer } from '@/components/site/footer'
 import { getSiteData } from '@/lib/data'
 import { localizeSite, titleOf } from '@/lib/localize'
 import { Cursor } from '@/components/site/cursor'
+import { Splash } from '@/components/site/splash'
 import { Chatbot } from '@/components/site/chatbot'
 import { hasCapture } from '@/lib/localize'
 
@@ -19,6 +20,7 @@ export default async function SiteLayout({ children }) {
   const sections = getIndex(c, locale)
   return (
     <LocaleProvider locale={locale}>
+      <Splash name={profile.name} rtl={locale === 'ar'} />
       <SmoothScroll>
         <PageTransition names={Object.fromEntries(data.projects.map((p) => [p.slug, titleOf(p, locale)]))} paints={Object.fromEntries(data.projects.filter((p) => p.paint && !hasCapture(p)).map((p) => [p.slug, p.paint]))} sections={sections} home={locale === 'ar' ? 'فؤاد محمد' : 'Fouad Mohamed'}>
           <Nav sections={sections} classic={CLASSIC_URL} email={profile.email} />

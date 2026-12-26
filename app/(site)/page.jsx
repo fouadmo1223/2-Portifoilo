@@ -62,7 +62,7 @@ export default async function HomePage() {
       <main id="main" className="night" data-tone="ink">
         <Hero c={c.hero} profile={site.profile} locale={locale} />
         <Dive c={c.statement} />
-        <About c={c.about} profile={site.profile} job={job} numbers={c.highlights} facts={c.hero.panel} />
+        <About c={c.about} profile={site.profile} job={job} facts={c.hero.panel} />
         <Experience c={c.experience} items={site.experience} locale={locale} now={now.toISOString()} />
         <Capabilities c={c.capabilities} skills={SKILLS} />
         <Automation c={c.automation} />
